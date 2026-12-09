@@ -430,8 +430,8 @@ header {
   }
   .section.cond > .section-header { display: none; }
   #blkAircraft { grid-column: 1; grid-row: 1; }
-  #blkAtmo { grid-column: 1; grid-row: 2; }
-  #blkWind { grid-column: 2; grid-row: 1; }
+  #blkWind { grid-column: 1; grid-row: 2; }
+  #blkAtmo { grid-column: 2; grid-row: 1; }
   #blkApproach { grid-column: 2; grid-row: 2; }
   .section.cond > .global-tip { display: none; }
   .section.results { grid-column: 3; grid-row: 2; overflow: hidden; }
@@ -440,8 +440,8 @@ header {
   .section { padding: 12px; gap: 8px; }
   .section-header { font-size: 14px; }
   .subsection { margin-top: 0; }
-  .cond-block { gap: 8px; }
-  .input-group { padding: 8px; gap: 5px; }
+  .cond-block { gap: 6px; }
+  .input-group { padding: 6px; gap: 5px; }
   .input-field, select.input-field { padding: 6px 10px; font-size: 14px; }
   .input-label-row { min-height: 20px; }
   .input-desc { font-size: 10px; }
@@ -490,9 +490,12 @@ header {
   }
   .section.cond > .section-header { display: none; }
   #blkAircraft { grid-column: 1; grid-row: 1; }
-  #blkAtmo { grid-column: 1; grid-row: 2; }
-  #blkWind { grid-column: 2; grid-row: 1; }
-  #blkApproach { grid-column: 2; grid-row: 2; }
+  #blkAtmo { grid-column: 2; grid-row: 1; }
+  #blkWind { grid-column: 1 / -1; grid-row: 2; }
+  #blkApproach { grid-column: 1 / -1; grid-row: 3; }
+  /* 风和进近通栏：里面的夹角/风速、档位恢复左右并排 */
+  #blkWind .input-row, #blkApproach .input-row { flex-direction: row; }
+  #blkWind .input-half, #blkApproach .input-half { flex: 1; }
   .section.cond .input-row { flex-direction: column; }
   .section.cond .input-half { flex: none; }
   .page-footer { grid-column: 1 / -1; grid-row: 3; padding: 4px 0 0; }
