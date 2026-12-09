@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B737 基准 N1 计算器</title>
+<style>
+:root {
+  --ink: #06111a;
+  --navy: #07141e;
+  --panel: #0b1b27;
+  --panel-2: #102431;
+  --paper: #f2f0e8;
+  --muted: #92a3ac;
+  --line: rgba(255,255,255,.12);
+  --acid: #d8ff4f;
+  --ice: #67d8ff;
+  --danger: #ff8c73;
+}
+html.light {
+  --ink: #ffffff;
+  --navy: #e8eef1;
+  --panel: #ffffff;
+  --panel-2: #eef3f5;
+  --paper: #12222d;
+  --muted: #5d6f79;
+  --line: rgba(18,34,45,.14);
+  --acid: #4c7a00;
+  --ice: #0b6fa4;
+  --danger: #c7431f;
+}
+html.light .unit-btn.active {
+  color: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body {
+  background-color: var(--navy);
+  color: var(--paper);
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+}
+.app-container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.brand-group .brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--paper);
+}
+.brand-group .brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.eyebrow {
+  font-size: 11px;
+  background: var(--panel-2);
+  color: var(--acid);
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.header-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+.header-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hero {
+  background: var(--panel);
+  border-radius: 22px;
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+.hero h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--paper);
+}
+.hero p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.section {
+  background: var(--panel);
+  border-radius: 22px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.section-header {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--acid);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subsection {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--paper);
+  margin-top: 4px;
+  border-left: 2px solid var(--acid);
+  padding-left: 8px;
+}
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.input-group {
+  background: var(--panel-2);
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.input-row {
+  display: flex;
+  gap: 12px;
+}
+.input-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.input-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 26px;
+}
+.input-label {
+  font-size: 13px;
+  color: var(--paper);
+  font-weight: 500;
+}
+.input-badge {
+  font-size: 11px;
+  background: var(--navy);
+  color: var(--ice);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.unit-toggle {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px;
+}
+.unit-btn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.unit-btn.active {
+  background: var(--acid);
+  color: #06111a;
+}
+.input-wrap {
+  position: relative;
+}
+.input-wrap .input-field {
+  padding-right: 54px;
+}
+.input-half.wide {
+  flex: 1.2;
+}
+.input-half.narrow {
+  flex: 0.8;
+}
+.unit-toggle.small .unit-btn {
+  font-size: 10px;
+  padding: 2px 5px;
+}
+.input-wrap.pad-sm .input-field {
+  padding-right: 30px;
+}
+.input-wrap.pad-md .input-field {
+  padding-right: 36px;
+}
+.input-unit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--muted);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.unit-toggle.wide {
+  width: 100%;
+}
+.unit-toggle.wide .unit-btn {
+  flex: 1;
+  padding: 8px;
+  font-size: 14px;
+}
+.input-field, select.input-field {
+  width: 100%;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--paper);
+  padding: 10px;
+  font-size: 15px;
+  outline: none;
+}
+.input-field:focus {
+  border-color: var(--ice);
+}
+.input-desc {
+  font-size: 11px;
+  color: var(--muted);
+}
+.global-tip {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--panel-2);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+  line-height: 1.4;
+}
+.result-card {
+  background: linear-gradient(135deg, #0b1b27, #102431);
+  border-radius: 22px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#resultArea {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.result-main {
+  text-align: center;
+  padding: 10px 0;
+  background: var(--panel-2);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.result-main-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.result-main-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--acid);
+}
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.result-sub-card {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.result-sub-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+.result-sub-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--paper);
+  margin-top: 2px;
+}
+.empty-state {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.detail-row:last-child {
+  border-bottom: none;
+}
+.detail-val {
+  color: var(--paper);
+  font-weight: 500;
+}
+.alerts-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alert-item {
+  font-size: 12px;
+  color: var(--danger);
+  background: rgba(255, 140, 115, 0.1);
+  border: 1px solid rgba(255, 140, 115, 0.2);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.alert-none {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--panel-2);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.weight-note {
+  font-size: 11px;
+  color: var(--muted);
+}
+.methods-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.methods-box ul {
+  padding-left: 16px;
+}
+.methods-box li {
+  margin-bottom: 4px;
+}
+.disclaimer {
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.page-footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 16px 0 8px;
+}
+</style>
+<script>
+try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentElement.classList.add("light"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="app-container">
+  <header>
+    <div class="brand-group">
+      <div class="brand-title">△ B737 基准 N1 计算器</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.0</div>
+    </div>
+    <div class="header-side">
+      <div class="eyebrow">QRH 海平面基准 · 线性插值</div>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="header-btn">☀︎ 日间</button>
+        <button type="button" id="reloadBtn" class="header-btn">↻ 重载</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>最终进近基准 N1</h1>
+    <p>输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-header">条件</div>
+    
+    <div class="subsection">飞机</div>
+    <div class="input-grid">
+      <div class="input-group">
+        <div class="input-row">
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">机型</span>
+            </div>
+            <span class="unit-toggle wide">
+              <button type="button" id="modelNG" class="unit-btn active">NG</button>
+              <button type="button" id="modelMAX" class="unit-btn">MAX</button>
+            </span>
+          </div>
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">着陆襟翼</span>
+            </div>
+            <select id="flap" class="input-field">
+              <option value="15">15</option>
+              <option value="30" selected>30</option>
+              <option value="40">40</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">落地重量</span>
+              <span class="unit-toggle">
+                <button type="button" id="unitLb" class="unit-btn active">klb</button>
+                <button type="button" id="unitT" class="unit-btn">t</button>
+              </span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="weightLb" class="input-field" placeholder="例如 130" step="any" value="130">
+              <span class="input-unit" id="weightUnitLabel">klb</span>
+            </div>
+            <div class="input-desc" id="weightDesc">CDU 显示 ×1000，如 130 = 130000 lb；范围 88–176 <span id="weightTonDisplay" style="color:var(--ice)"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">机场与大气</div>
+    <div class="input-grid">
+      <div class="input-group">
+        <div class="input-row">
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">标高</span>
+            </div>
+            <div class="input-wrap pad-sm">
+              <input type="number" id="elevFt" class="input-field" placeholder="" value="0">
+              <span class="input-unit">ft</span>
+            </div>
+            <div class="input-desc">允许负标高；推荐不高于 10000 ft</div>
+          </div>
+          <div class="input-half narrow">
+            <div class="input-label-row">
+              <span class="input-label">温度</span>
+            </div>
+            <div class="input-wrap pad-sm">
+              <input type="number" id="tempC" class="input-field" placeholder="" value="15">
+              <span class="input-unit">°C</span>
+            </div>
+            <div class="input-desc">−40–50</div>
+          </div>
+          <div class="input-half wide">
+            <div class="input-label-row">
+              <span class="input-label">修压</span>
+              <span class="unit-toggle small">
+                <button type="button" id="qnhHpa" class="unit-btn active">hPa</button>
+                <button type="button" id="qnhInHg" class="unit-btn">inHg</button>
+              </span>
+            </div>
+            <div class="input-wrap pad-md">
+              <input type="number" id="qnh" class="input-field" placeholder="例如 1013" value="1013">
+              <span class="input-unit" id="qnhUnitLabel">hPa</span>
+            </div>
+            <div class="input-desc" id="qnhDesc">950–1050</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">风</div>
+    <div class="input-grid">
+      <div class="input-group">
+        <div class="input-row">
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">地面风夹角</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="windAngle" class="input-field" placeholder="" value="0">
+              <span class="input-unit">°</span>
+            </div>
+            <div class="input-desc">风向与跑道航向的夹角：0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360</div>
+          </div>
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">地面风速</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="windSpd" class="input-field" placeholder="" value="0">
+              <span class="input-unit">kt</span>
+            </div>
+            <div class="input-desc">0–100</div>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">1500 ft 风夹角</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="windAngle1500" class="input-field" placeholder="" value="0">
+              <span class="input-unit">°</span>
+            </div>
+            <div class="input-desc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360</div>
+          </div>
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">1500 ft 风速</span>
+            </div>
+            <div class="input-wrap">
+              <input type="number" id="windSpd1500" class="input-field" placeholder="" value="0">
+              <span class="input-unit">kt</span>
+            </div>
+            <div class="input-desc">0–100</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">进近</div>
+    <div class="input-grid">
+      <div class="input-group">
+        <div class="input-label-row">
+          <span class="input-label">下滑角</span>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="glide" class="input-field" placeholder="" step="0.1" value="3">
+          <span class="input-unit">°</span>
+        </div>
+        <div class="input-desc">2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2</div>
+      </div>
+      <div class="input-group">
+        <div class="input-row">
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">发动机防冰</span>
+            </div>
+            <select id="antiIce" class="input-field">
+              <option value="false" selected>否</option>
+              <option value="true">是</option>
+            </select>
+            <div class="input-desc">开启增加 1 N1</div>
+          </div>
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">中到大雨 / 雪</span>
+            </div>
+            <select id="rainSnow" class="input-field">
+              <option value="false" selected>否</option>
+              <option value="true">是</option>
+            </select>
+            <div class="input-desc">与防冰不重复叠加</div>
+          </div>
+        </div>
+      </div>
+      <div class="input-group">
+        <div class="input-row">
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">RNP APCH</span>
+            </div>
+            <select id="rnp" class="input-field">
+              <option value="false" selected>否</option>
+              <option value="true">是</option>
+            </select>
+            <div class="input-desc">温度相对 15℃每 10℃反向修正 1 N1</div>
+          </div>
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label">平原高温修正</span>
+            </div>
+            <select id="plainHot" class="input-field">
+              <option value="false" selected>否</option>
+              <option value="true">是</option>
+            </select>
+            <div class="input-desc">夏秋季高温平原机场减 1 N1；高原不选</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="global-tip">
+      机场标高默认 0、温度默认 15℃、修正海压默认 1013 hPa。落地重量默认 130，下滑角默认 3.0°，夹角和风速默认 0；风切变量由 1500 ft 风和地面风自动算出，不用手填。
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">计算结果</div>
+    <div id="resultArea">
+      <div class="empty-state">填一下落地重量，就能算出基准 N1。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">方法与局限</div>
+    <div class="methods-box">
+      <div><strong>修正模型列表：</strong></div>
+      <ul>
+        <li id="elevMethod">机场标高每高 1000 英尺：+1 N1</li>
+        <li>温度相对 15℃每 10℃：+1 N1</li>
+        <li>QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1</li>
+        <li>地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1</li>
+        <li>风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0</li>
+        <li>3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1</li>
+        <li>RNP APCH 温度每 10℃反向：−1 N1</li>
+        <li>防冰或中到大雨/雪：+1 N1（不重复叠加）</li>
+        <li>平原高温修正：−1 N1（高原不选）</li>
+      </ul>
+      <div><strong>数据来源：</strong>NG：737-86N 检查单 R75 · PI-QRH.40.22 · PDF 第784页；MAX：737 MAX 检查单 R19 · PI-QRH.30.21 · PDF 第695页（磅制表换算）。查表基于 VREF+10 kt；日常无特殊情况飞 VREF+5 时，实际所需 N1 会略低于本页结果。</div>
+      <div class="disclaimer">
+        <strong>免责声明：</strong>“本工具为离线估算参考，不替代 QRH、FCOM、批准性能资料及公司 SOP。实际运行以当时有效手册和飞机状态为准。”
+      </div>
+      <div>离线可用：本页为单一 HTML 文件，无任何外部资源，保存到手机后断网也能打开使用。</div>
+    </div>
+  </section>
+  <footer class="page-footer">Made by ferriszhou · v1.0</footer>
+</div>
+
+<script>
+window.computeN1 = function(inp) {
+  const tables = {
+    "NG-15": [43.3, 48.0, 51.9, 55.5, 58.4],
+    "NG-30": [47.5, 52.5, 56.7, 60.5, 63.9],
+    "NG-40": [52.2, 57.6, 62.4, 66.5, 69.8],
+    "MAX-15": [36.1, 39.6, 43.0, 45.9, 48.6],
+    "MAX-30": [41.1, 45.3, 49.4, 52.9, 55.9],
+    "MAX-40": [45.6, 50.5, 54.8, 58.7, 62.6]
+  };
+  const thresholds = [
+    88184.904873951,
+    110231.131092439,
+    132277.357310927,
+    154323.583529414,
+    176369.809747902
+  ];
+
+  const w = inp.weightLb;
+  const weightT = w !== null ? w / 2204.62262185 : null;
+  let weightNote = "";
+  let base = 0;
+
+  const key = inp.model + "-" + inp.flap;
+  const row = tables[key] || tables["NG-30"];
+
+  if (w !== null) {
+    if (w < thresholds[0]) {
+      base = row[0];
+      weightNote = "落地重量超出 QRH 表范围（40–80 t），按端值计算。";
+    } else if (w > thresholds[4]) {
+      base = row[4];
+      weightNote = "落地重量超出 QRH 表范围（40–80 t），按端值计算。";
+    } else {
+      let idx = 0;
+      if (w <= thresholds[1]) idx = 0;
+      else if (w <= thresholds[2]) idx = 1;
+      else if (w <= thresholds[3]) idx = 2;
+      else idx = 3;
+
+      const wLo = thresholds[idx];
+      const wHi = thresholds[idx+1];
+      const nLo = row[idx];
+      const nHi = row[idx+1];
+      base = nLo + (w - wLo) * (nHi - nLo) / (wHi - wLo);
+    }
+  }
+
+  const elev = inp.elevFt !== null ? inp.elevFt : 0;
+  const temp = inp.tempC !== null ? inp.tempC : 15;
+  const qnh = inp.qnh !== null ? inp.qnh : 1013.25;
+  const windAngle = inp.windAngle !== null ? inp.windAngle : 0;
+  const windSpd = inp.windSpd !== null ? inp.windSpd : 0;
+  const windAngle1500 = inp.windAngle1500 !== null ? inp.windAngle1500 : 0;
+  const windSpd1500 = inp.windSpd1500 !== null ? inp.windSpd1500 : 0;
+  const glide = inp.glide !== null ? inp.glide : 3.0;
+
+  const elevCorr = inp.model === "MAX" ? elev / 2000 : elev / 1000;
+  const tempCorr = (temp - 15) / 10;
+  const qnhCorr = (1013.25 - qnh) / 10;
+
+  const rad = windAngle * Math.PI / 180;
+  const headwind = windSpd * Math.cos(rad);
+  const crosswind = windSpd * Math.sin(rad);
+
+  const groundWindCorr = headwind / 10;
+
+  // 风切变 = 1500 ft 顶风分量 − 地面顶风分量；失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1。
+  const hw1500 = windSpd1500 * Math.cos(windAngle1500 * Math.PI / 180);
+  const shear = hw1500 - headwind;
+  const shearCorr = shear >= 0 ? shear / 10 : shear / 5;
+  const plainHotCorr = inp.plainHot ? -1 : 0;
+
+  let glideCorr = 0;
+  if (glide >= 3.45 && glide <= 3.55) {
+    glideCorr = -2;
+  } else if (glide >= 3.15 && glide <= 3.35) {
+    glideCorr = -1;
+  }
+
+  const antiIceRainSnowCorr = (inp.antiIce || inp.rainSnow) ? 1 : 0;
+  const rnpCorr = inp.rnp ? -((temp - 15) / 10) : 0;
+
+  const prelim = base + elevCorr + tempCorr + qnhCorr + groundWindCorr + plainHotCorr + glideCorr;
+  const final = prelim + shearCorr + antiIceRainSnowCorr + rnpCorr;
+
+  const alerts = [];
+  if (elev > 10000) {
+    alerts.push("机场标高高于 10000 ft，超出 PDF 方法推荐范围，结果仅作参考。");
+  }
+  if (windSpd >= 40) {
+    alerts.push("地面风较强，风切变不确定性增大，请结合实际风场按需修正。");
+  }
+  if (Math.abs(shearCorr) >= 5) {
+    alerts.push("风切变绝对值已达到 ±5 N1，应谨慎并持续复核飞机状态。");
+  }
+  if (final < 30 || final > 90) {
+    alerts.push("计算结果超出常见参考区间，请重新核对输入条件。");
+  }
+
+  return {
+    base,
+    prelim,
+    final,
+    headwind,
+    crosswind,
+    weightT,
+    hw1500,
+    shear,
+    corr: {
+      elev: elevCorr,
+      temp: tempCorr,
+      qnh: qnhCorr,
+      groundWind: groundWindCorr,
+      plainHot: plainHotCorr,
+      glide: glideCorr,
+      shear: shearCorr,
+      antiIceRainSnow: antiIceRainSnowCorr,
+      rnp: rnpCorr
+    },
+    alerts,
+    weightNote
+  };
+};
+
+function formatSigned(num) {
+  const v = Number(num.toFixed(1));
+  if (v === 0) return "0.0";
+  return (v > 0 ? "+" : "") + v.toFixed(1);
+}
+
+let weightUnit = "lb";
+let qnhUnit = "hPa";
+let modelSel = "NG";
+
+function setModel(m) {
+  if (m === modelSel) return;
+  modelSel = m;
+  document.getElementById("modelNG").classList.toggle("active", m === "NG");
+  document.getElementById("modelMAX").classList.toggle("active", m === "MAX");
+  render();
+}
+
+document.getElementById("modelNG").addEventListener("click", () => setModel("NG"));
+document.getElementById("modelMAX").addEventListener("click", () => setModel("MAX"));
+
+function render() {
+  const model = modelSel;
+  // 方法里的标高说明跟着机型走：NG 显示 1000，MAX 显示 2000。
+  document.getElementById("elevMethod").textContent = model === "MAX" ? "机场标高每高 2000 英尺：+1 N1" : "机场标高每高 1000 英尺：+1 N1";
+  const flap = parseInt(document.getElementById("flap").value);
+  const weightLbVal = document.getElementById("weightLb").value;
+  // 重量单位：lb 时按 CDU 显示输入（框里填 130 表示 130000 lb）；t 时直接填吨数。
+  const weightLb = weightLbVal === "" ? null : (weightUnit === "lb" ? parseFloat(weightLbVal) * 1000 : parseFloat(weightLbVal) * 2204.62262185);
+
+  const elevFt = document.getElementById("elevFt").value === "" ? null : parseFloat(document.getElementById("elevFt").value);
+  const tempC = document.getElementById("tempC").value === "" ? null : parseFloat(document.getElementById("tempC").value);
+  // 修正海压单位：hPa 直接用框里数；inHg 换算成 hPa 再算（1 inHg = 33.8639 hPa）。
+  const qnhVal = document.getElementById("qnh").value;
+  const qnh = qnhVal === "" ? null : (qnhUnit === "hPa" ? parseFloat(qnhVal) : parseFloat(qnhVal) * 33.8639);
+  const windAngle = document.getElementById("windAngle").value === "" ? null : parseFloat(document.getElementById("windAngle").value);
+  const windSpd = document.getElementById("windSpd").value === "" ? null : parseFloat(document.getElementById("windSpd").value);
+  const windAngle1500 = document.getElementById("windAngle1500").value === "" ? null : parseFloat(document.getElementById("windAngle1500").value);
+  const windSpd1500 = document.getElementById("windSpd1500").value === "" ? null : parseFloat(document.getElementById("windSpd1500").value);
+  const glide = document.getElementById("glide").value === "" ? null : parseFloat(document.getElementById("glide").value);
+
+  const rnp = document.getElementById("rnp").value === "true";
+  const antiIce = document.getElementById("antiIce").value === "true";
+  const rainSnow = document.getElementById("rainSnow").value === "true";
+  const plainHot = document.getElementById("plainHot").value === "true";
+
+  const wtDisp = document.getElementById("weightTonDisplay");
+  if (weightLb !== null && !isNaN(weightLb)) {
+    wtDisp.textContent = weightUnit === "lb" ? `(约 ${(weightLb / 2204.62262185).toFixed(1)} t)` : `(约 ${Math.round(weightLb).toLocaleString("en-US")} lb)`;
+  } else {
+    wtDisp.textContent = "";
+  }
+
+  const resultArea = document.getElementById("resultArea");
+
+  const res = window.computeN1({
+    model, flap, weightLb, elevFt, tempC, qnh, windAngle, windSpd, windAngle1500, windSpd1500, glide, rnp, antiIce, rainSnow, plainHot
+  });
+
+  if (weightLb === null || isNaN(weightLb)) {
+    resultArea.innerHTML = '<div class="empty-state">填一下落地重量，就能算出基准 N1。</div>';
+    return;
+  }
+
+  let alertsHtml = "";
+  if (res.alerts.length > 0) {
+    alertsHtml = res.alerts.map(a => `<div class="alert-item">${a}</div>`).join("");
+  } else {
+    alertsHtml = '<div class="alert-none">无告警</div>';
+  }
+
+  let weightNoteHtml = res.weightNote ? `<div class="weight-note">${res.weightNote}</div>` : "";
+
+  resultArea.innerHTML = `
+    <div class="result-main">
+      <div class="result-main-label">修正后基准 N1</div>
+      <div class="result-main-value">${res.final.toFixed(1)}%</div>
+    </div>
+    
+    <div class="result-grid">
+      <div class="result-sub-card">
+        <div class="result-sub-label">顶风分量</div>
+        <div class="result-sub-value">${formatSigned(res.headwind)} kt</div>
+      </div>
+      <div class="result-sub-card">
+        <div class="result-sub-label">侧风分量</div>
+        <div class="result-sub-value">${formatSigned(res.crosswind)} kt</div>
+      </div>
+    </div>
+
+    <div class="details-list">
+      <div class="detail-row"><span>QRH 海平面基准</span><span class="detail-val">${res.base.toFixed(1)} N1</span></div>
+      <div class="detail-row"><span>机场标高修正</span><span class="detail-val">${formatSigned(res.corr.elev)} N1</span></div>
+      <div class="detail-row"><span>地面温度修正</span><span class="detail-val">${formatSigned(res.corr.temp)} N1</span></div>
+      <div class="detail-row"><span>修正海压修正</span><span class="detail-val">${formatSigned(res.corr.qnh)} N1</span></div>
+      <div class="detail-row"><span>地面稳定风修正</span><span class="detail-val">${formatSigned(res.corr.groundWind)} N1</span></div>
+      <div class="detail-row"><span>平原高温修正</span><span class="detail-val">${formatSigned(res.corr.plainHot)} N1</span></div>
+      <div class="detail-row"><span>下滑角修正</span><span class="detail-val">${formatSigned(res.corr.glide)} N1</span></div>
+      <div class="detail-row"><span>风切变量</span><span class="detail-val">${formatSigned(res.corr.shear)} N1</span></div>
+      <div class="detail-row"><span>防冰 / 中到大雨雪</span><span class="detail-val">${formatSigned(res.corr.antiIceRainSnow)} N1</span></div>
+      <div class="detail-row"><span>RNP APCH 温度修正</span><span class="detail-val">${formatSigned(res.corr.rnp)} N1</span></div>
+    </div>
+
+    <div class="alerts-box">
+      ${alertsHtml}
+      ${weightNoteHtml}
+    </div>
+  `;
+}
+
+function setWeightUnit(unit) {
+  if (unit === weightUnit) return;
+  const el = document.getElementById("weightLb");
+  const v = el.value === "" ? null : parseFloat(el.value);
+  if (v !== null && !isNaN(v)) {
+    if (unit === "t") {
+      el.value = (v * 1000 / 2204.62262185).toFixed(1);
+    } else {
+      el.value = Math.round(v * 2204.62262185 / 1000);
+    }
+  }
+  weightUnit = unit;
+  document.getElementById("unitLb").classList.toggle("active", unit === "lb");
+  document.getElementById("unitT").classList.toggle("active", unit === "t");
+  el.placeholder = unit === "lb" ? "例如 130" : "例如 59.4";
+  document.getElementById("weightUnitLabel").textContent = unit === "lb" ? "klb" : "t";
+  document.getElementById("weightDesc").innerHTML = unit === "lb"
+    ? 'CDU 显示 ×1000，如 130 = 130000 lb；范围 88–176 <span id="weightTonDisplay" style="color:var(--ice)"></span>'
+    : '直接填吨数；范围 40–80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>';
+  render();
+}
+
+document.getElementById("unitLb").addEventListener("click", () => setWeightUnit("lb"));
+document.getElementById("unitT").addEventListener("click", () => setWeightUnit("t"));
+
+function setQnhUnit(unit) {
+  if (unit === qnhUnit) return;
+  const el = document.getElementById("qnh");
+  const v = el.value === "" ? null : parseFloat(el.value);
+  if (v !== null && !isNaN(v)) {
+    if (unit === "inHg") {
+      el.value = (v / 33.8639).toFixed(2);
+    } else {
+      el.value = Math.round(v * 33.8639);
+    }
+  }
+  qnhUnit = unit;
+  document.getElementById("qnhHpa").classList.toggle("active", unit === "hPa");
+  document.getElementById("qnhInHg").classList.toggle("active", unit === "inHg");
+  el.placeholder = unit === "hPa" ? "例如 1013" : "例如 29.92";
+  document.getElementById("qnhUnitLabel").textContent = unit;
+  document.getElementById("qnhDesc").textContent = unit === "hPa" ? "950–1050" : "28.05–31.01";
+  render();
+}
+
+document.getElementById("qnhHpa").addEventListener("click", () => setQnhUnit("hPa"));
+document.getElementById("qnhInHg").addEventListener("click", () => setQnhUnit("inHg"));
+
+// 日间 / 夜间模式：跟低温修正那个页面一样，点右上角切换；选择只记在手机本地，下次打开还在，断网也能用。
+const THEME_KEY = "b737-n1-theme";
+function applyTheme(theme) {
+  document.documentElement.classList.toggle("light", theme === "light");
+  document.getElementById("themeToggle").textContent = theme === "light" ? "☾ 夜间" : "☀︎ 日间";
+}
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const next = document.documentElement.classList.contains("light") ? "dark" : "light";
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  applyTheme(next);
+});
+// 重载页面：所有输入回到默认值，等于重新打开一次。直接在页面里复位，不走浏览器重载——
+// 在应用内打开文件时浏览器重载会变空白，复位一样回到默认值，还更稳；日间/夜间选择是显示偏好，不动它。
+function resetAll() {
+  setModel("NG");
+  document.getElementById("flap").value = "30";
+  setWeightUnit("lb");
+  document.getElementById("weightLb").value = "130";
+  document.getElementById("elevFt").value = "0";
+  document.getElementById("tempC").value = "15";
+  setQnhUnit("hPa");
+  document.getElementById("qnh").value = "1013";
+  document.getElementById("windAngle").value = "0";
+  document.getElementById("windSpd").value = "0";
+  document.getElementById("windAngle1500").value = "0";
+  document.getElementById("windSpd1500").value = "0";
+  document.getElementById("glide").value = "3";
+  document.getElementById("antiIce").value = "false";
+  document.getElementById("rainSnow").value = "false";
+  document.getElementById("rnp").value = "false";
+  document.getElementById("plainHot").value = "false";
+  render();
+}
+document.getElementById("reloadBtn").addEventListener("click", resetAll);
+(function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(saved === "light" ? "light" : "dark");
+})();
+
+document.querySelectorAll("input, select").forEach(el => {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+});
+
+// 点数字框时默认全选框内数字，直接输新数字即可，不用先删旧的。
+document.querySelectorAll('input[type="number"]').forEach(el => {
+  el.addEventListener("focus", () => {
+    requestAnimationFrame(() => el.select());
+  });
+});
+
+render();
+</script>
+</body>
+</html>
