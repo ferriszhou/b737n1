@@ -7,6 +7,7 @@
 <title>B737 基准 N1 计算器</title>
 <style>
 :root {
+  color-scheme: dark;
   --ink: #06111a;
   --navy: #07141e;
   --panel: #0b1b27;
@@ -19,6 +20,7 @@
   --danger: #ff8c73;
 }
 html.light {
+  color-scheme: light;
   --ink: #ffffff;
   --navy: #e8eef1;
   --panel: #ffffff;
@@ -256,6 +258,18 @@ header {
 }
 .input-field:focus {
   border-color: var(--ice);
+}
+/* 下拉框箭头：系统默认箭头在夜间深底上看不清，改用自定义箭头，颜色跟聚焦蓝边一致。 */
+select.input-field {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2367d8ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+}
+html.light select.input-field {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230b6fa4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
 .input-desc {
   font-size: 11px;
