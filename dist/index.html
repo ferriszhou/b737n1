@@ -444,8 +444,11 @@ header {
   .input-field, select.input-field { padding: 6px 10px; font-size: 14px; }
   .input-label-row { min-height: 20px; }
   .input-desc { font-size: 10px; }
-  #blkAtmo .input-row { flex-direction: column; }
-  #blkAtmo .input-half { flex: none; }
+  /* 横屏机场：标高独占一行，温度和修压并排一行 */
+  #blkAtmo .input-row { flex-direction: row; flex-wrap: wrap; }
+  #blkAtmo .input-half:first-child { flex: 0 0 100%; }
+  #blkAtmo .input-half.narrow { flex: 1 1 0; }
+  #blkAtmo .input-half.wide { flex: 1.2 1 0; }
   #blkApproach .bool-group .input-desc { display: none; }
   .dash-hide-land { display: none; }
   .header-btn { padding: 3px 8px; }
@@ -497,11 +500,11 @@ header {
   .section.cond .input-row { flex-direction: column; }
   .section.cond .input-half { flex: none; }
   .page-footer { grid-column: 1 / -1; grid-row: 3; padding: 4px 0 0; }
-  .section { padding: 12px; gap: 10px; }
+  .section { padding: 10px; gap: 8px; }
   .section-header { font-size: 14px; }
   .subsection { margin-top: 0; }
-  .cond-block { gap: 8px; }
-  .input-group { padding: 6px; gap: 5px; }
+  .cond-block { gap: 6px; }
+  .input-group { padding: 5px; gap: 5px; }
   .input-field, select.input-field { padding: 6px 10px; font-size: 14px; }
   .input-label-row { min-height: 20px; }
   .input-desc { font-size: 10px; }
@@ -785,7 +788,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
       </ul>
       <div><strong>数据来源：</strong>NG：737-86N 检查单 R75 · PI-QRH.40.22 · PDF 第784页；MAX：737 MAX 检查单 R19 · PI-QRH.30.21 · PDF 第695页（磅制表换算）。查表基于 VREF+10 kt；日常无特殊情况飞 VREF+5 时，实际所需 N1 会略低于本页结果。</div>
       <div class="disclaimer">
-        <strong>免责声明：</strong>“本工具为离线估算参考，不替代 QRH、FCOM、批准性能资料及公司 SOP。实际运行以当时有效手册和飞机状态为准。”
+        <strong>免责声明：</strong>本工具为离线估算参考，不替代 QRH、FCOM、批准性能资料及公司 SOP。实际运行以当时有效手册和飞机状态为准。
       </div>
       <div><strong>离线可用：</strong>本页为单一 HTML 文件，无任何外部资源，保存到设备后断网也能打开使用。</div>
     </div>
@@ -1130,10 +1133,18 @@ document.querySelectorAll('input[type="number"]').forEach(el => {
 });
 
 // 点空白处收起键盘、取消高亮蓝框：点到非输入/选择控件时让当前聚焦元素失焦。
-document.addEventListener("click", (e) => {
+// 同时监听 touchend：iOS 上选完下拉框后第一次点的 click 常被系统吃掉，touchend 能保证一次点空白就失焦。
+function blurOnBlankTap(e) {
   if (e.target.closest("input, select, textarea, button, a, label")) return;
   const a = document.activeElement;
   if (a && a !== document.body) a.blur();
+}
+document.addEventListener("click", blurOnBlankTap);
+document.addEventListener("touchend", blurOnBlankTap);
+
+// 选完下拉框（是否/襟翼）就直接失焦，高亮当场消失，不用再点空白。
+document.querySelectorAll("select").forEach(el => {
+  el.addEventListener("change", () => el.blur());
 });
 
 render();
