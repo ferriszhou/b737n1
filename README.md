@@ -1,6 +1,6 @@
 # B737 Baseline N1 Calculator — B737 基准 N1 计算器
 
-**Version 1.0 · Live app:** [b737n1.879546.xyz:49173](https://b737n1.879546.xyz:49173/)
+**Version 1.1 · Live app:** [b737n1.879546.xyz:49173](https://b737n1.879546.xyz:49173/)
 
 > [!CAUTION]
 > This is a planning and educational tool, not approved performance data. Always follow the current QRH, FCOM, approved performance data and company SOP. Independently verify every operational value before use.
@@ -43,6 +43,7 @@ The app computes the B737 final-approach baseline N1 from the QRH sea-level tabl
 ### 离线与手机版式
 
 - 本页为单一 HTML 文件，无任何外部资源，保存到手机后断网也能打开使用。在 iPhone/iPad 上用 Safari 打开网站，点分享后选择“添加到主屏幕”。
+- iPad 横屏或竖屏打开时，整页以多栏排布，一屏显示全部内容，不用上下滑动；手机上保持原来的单栏版式。
 - 日间/夜间切换与重载按钮在右上角；重载是页面内复位回默认值，不重新加载页面。
 
 ### 本地运行
@@ -87,6 +88,7 @@ python3 -m http.server 4173 --directory dist
 ### Offline and mobile layout
 
 - The page is a single HTML file with no external resources; save it to the phone and it works offline. On iPhone/iPad open it in Safari, tap Share and choose "Add to Home Screen".
+- On iPad, in landscape or portrait, the whole calculator fits on one screen in a multi-column layout — no scrolling needed; phones keep the original single-column layout.
 - Day/night toggle and reset buttons are at the top right; reset restores defaults in-page without reloading.
 
 ### Local run

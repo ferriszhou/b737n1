@@ -403,6 +403,121 @@ header {
   color: var(--muted);
   padding: 16px 0 8px;
 }
+/* iPad 一屏版：横屏四栏 / 竖屏两栏，整页不上下滑动；手机保持原样。
+   .col 在手机上是 display:contents（等于不存在），只在 iPad 布局里起作用；
+   .cond-block 在手机上和原来一样的间距，只在横屏时参与内部分栏。 */
+.col { display: contents; }
+.cond-block { display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 1000px) and (orientation: landscape) {
+  body { padding: 12px; }
+  .app-container {
+    max-width: 1400px;
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+  }
+  .app-container > header { grid-column: 1 / -1; grid-row: 1; padding-bottom: 8px; }
+  .hero { display: none; }
+  .col-cond, .col-side { display: contents; }
+  .section.cond {
+    grid-column: 1 / 3; grid-row: 2;
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px;
+    align-content: start; overflow: hidden;
+  }
+  .section.cond > .section-header { display: none; }
+  #blkAircraft { grid-column: 1; grid-row: 1; }
+  #blkAtmo { grid-column: 1; grid-row: 2; }
+  #blkWind { grid-column: 2; grid-row: 1; }
+  #blkApproach { grid-column: 2; grid-row: 2; }
+  .section.cond > .global-tip { display: none; }
+  .section.results { grid-column: 3; grid-row: 2; overflow: hidden; }
+  .section.methods { grid-column: 4; grid-row: 2; overflow: hidden; }
+  .page-footer { grid-column: 1 / -1; grid-row: 3; padding: 4px 0 0; }
+  .section { padding: 12px; gap: 8px; }
+  .section-header { font-size: 14px; }
+  .subsection { margin-top: 0; }
+  .cond-block { gap: 8px; }
+  .input-group { padding: 8px; gap: 5px; }
+  .input-field, select.input-field { padding: 6px 10px; font-size: 14px; }
+  .input-label-row { min-height: 20px; }
+  .input-desc { font-size: 10px; }
+  #blkAtmo .input-row { flex-direction: column; }
+  #blkAtmo .input-half { flex: none; }
+  #blkApproach .bool-group .input-desc { display: none; }
+  .dash-hide-land { display: none; }
+  .header-btn { padding: 3px 8px; }
+  .unit-toggle.wide .unit-btn { padding: 6px; }
+  .result-main { padding: 8px 0; }
+  .result-main-value { font-size: 32px; }
+  .details-list { padding: 10px; gap: 4px; }
+  .detail-row { padding: 3px 0; font-size: 11px; }
+  .methods-box { font-size: 11px; gap: 8px; }
+  .methods-box li { margin-bottom: 3px; }
+}
+/* 窄横屏（iPad 9.7 / 10.2 英寸一类，宽 1000–1150px）：字再小一点，方法栏放宽一点。 */
+@media (min-width: 1000px) and (max-width: 1150px) and (orientation: landscape) {
+  .app-container { grid-template-columns: 1.05fr 0.95fr 0.95fr 1.15fr; }
+  .methods-box { font-size: 10px; line-height: 1.35; }
+  .input-desc { font-size: 9px; }
+  .input-field, select.input-field { font-size: 13px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  body { padding: 12px; }
+  .app-container {
+    max-width: 1000px;
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+  }
+  .app-container > header { grid-column: 1 / -1; grid-row: 1; padding-bottom: 8px; }
+  .hero { display: none; }
+  .col-cond { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; min-height: 0; }
+  .col-cond .section.cond { flex: 1; overflow: hidden; }
+  .col-side { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .col-side .section { overflow: hidden; }
+  /* 竖屏里条件栏只有约 390px 宽，单栏排不下：也像横屏一样左右分栏，
+     但内栏太窄，夹角/风速/档位这些并排输入框全改成上下摞着放。 */
+  .section.cond {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px;
+    align-content: start; overflow: hidden;
+  }
+  .section.cond > .section-header { display: none; }
+  #blkAircraft { grid-column: 1; grid-row: 1; }
+  #blkAtmo { grid-column: 1; grid-row: 2; }
+  #blkWind { grid-column: 2; grid-row: 1; }
+  #blkApproach { grid-column: 2; grid-row: 2; }
+  .section.cond .input-row { flex-direction: column; }
+  .section.cond .input-half { flex: none; }
+  .page-footer { grid-column: 1 / -1; grid-row: 3; padding: 4px 0 0; }
+  .section { padding: 12px; gap: 10px; }
+  .section-header { font-size: 14px; }
+  .subsection { margin-top: 0; }
+  .cond-block { gap: 10px; }
+  .input-group { padding: 8px; gap: 5px; }
+  .input-field, select.input-field { padding: 6px 10px; font-size: 14px; }
+  .input-label-row { min-height: 20px; }
+  .input-desc { font-size: 10px; }
+  .section.cond > .global-tip { display: none; }
+  #blkApproach .bool-group .input-desc { display: none; }
+  .dash-hide { display: none; }
+  #qnhDesc { display: none; }
+  #resultArea { gap: 8px; }
+  .result-main { padding: 6px 0; }
+  .result-main-value { font-size: 32px; }
+  .result-sub-card { padding: 8px; }
+  .details-list { padding: 8px; gap: 2px; }
+  .detail-row { padding: 2px 0; font-size: 11px; }
+  .alerts-box { gap: 4px; }
+  .methods-box { font-size: 11px; gap: 6px; line-height: 1.4; }
+  .methods-box li { margin-bottom: 2px; }
+  .disclaimer { padding-top: 6px; }
+}
 </style>
 <script>
 try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentElement.classList.add("light"); } catch (e) {}
@@ -413,7 +528,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.0</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.1</div>
     </div>
     <div class="header-side">
       <div class="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -429,9 +544,10 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     <p>输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。</p>
   </section>
 
-  <section class="section">
+  <div class="col col-cond">
+  <section class="section cond">
     <div class="section-header">条件</div>
-    
+    <div class="cond-block" id="blkAircraft">
     <div class="subsection">飞机</div>
     <div class="input-grid">
       <div class="input-group">
@@ -474,7 +590,9 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         </div>
       </div>
     </div>
+    </div>
 
+    <div class="cond-block" id="blkAtmo">
     <div class="subsection">机场与大气</div>
     <div class="input-grid">
       <div class="input-group">
@@ -497,7 +615,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="number" id="tempC" class="input-field" placeholder="" value="15">
               <span class="input-unit">°C</span>
             </div>
-            <div class="input-desc">−40–50</div>
+            <div class="input-desc dash-hide dash-hide-land">−40–50</div>
           </div>
           <div class="input-half wide">
             <div class="input-label-row">
@@ -511,12 +629,14 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="number" id="qnh" class="input-field" placeholder="例如 1013" value="1013">
               <span class="input-unit" id="qnhUnitLabel">hPa</span>
             </div>
-            <div class="input-desc" id="qnhDesc">950–1050</div>
+            <div class="input-desc dash-hide-land" id="qnhDesc">950–1050</div>
           </div>
         </div>
       </div>
     </div>
+    </div>
 
+    <div class="cond-block" id="blkWind">
     <div class="subsection">风</div>
     <div class="input-grid">
       <div class="input-group">
@@ -529,7 +649,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="number" id="windAngle" class="input-field" placeholder="" value="0">
               <span class="input-unit">°</span>
             </div>
-            <div class="input-desc">风向与跑道航向的夹角：0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360</div>
+            <div class="input-desc dash-hide">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
@@ -566,7 +686,9 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         </div>
       </div>
     </div>
+    </div>
 
+    <div class="cond-block" id="blkApproach">
     <div class="subsection">进近</div>
     <div class="input-grid">
       <div class="input-group">
@@ -577,9 +699,9 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
           <input type="number" id="glide" class="input-field" placeholder="" step="0.1" value="3">
           <span class="input-unit">°</span>
         </div>
-        <div class="input-desc">2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2</div>
+        <div class="input-desc dash-hide-land">2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2</div>
       </div>
-      <div class="input-group">
+      <div class="input-group bool-group">
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
@@ -603,7 +725,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
           </div>
         </div>
       </div>
-      <div class="input-group">
+      <div class="input-group bool-group">
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
@@ -628,20 +750,23 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         </div>
       </div>
     </div>
+    </div>
 
     <div class="global-tip">
       机场标高默认 0、温度默认 15℃、修正海压默认 1013 hPa。落地重量默认 130，下滑角默认 3.0°，夹角和风速默认 0；风切变量由 1500 ft 风和地面风自动算出，不用手填。
     </div>
   </section>
+  </div>
 
-  <section class="section">
+  <div class="col col-side">
+  <section class="section results">
     <div class="section-header">计算结果</div>
     <div id="resultArea">
       <div class="empty-state">填一下落地重量，就能算出基准 N1。</div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section methods">
     <div class="section-header">方法与局限</div>
     <div class="methods-box">
       <div><strong>修正模型列表：</strong></div>
@@ -663,7 +788,8 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
       <div>离线可用：本页为单一 HTML 文件，无任何外部资源，保存到手机后断网也能打开使用。</div>
     </div>
   </section>
-  <footer class="page-footer">Made by ferriszhou · v1.0</footer>
+  </div>
+  <footer class="page-footer">Made by ferriszhou · v1.1</footer>
 </div>
 
 <script>
