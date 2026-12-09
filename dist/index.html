@@ -413,8 +413,7 @@ header {
   body { padding: 12px; }
   .app-container {
     max-width: 1400px;
-    height: calc(100vh - 24px);
-    height: calc(100dvh - 24px);
+    height: auto; /* 大框底边不落到底：容器按内容高，不再撑满视口 */
     display: grid;
     grid-template-columns: 1.15fr 1fr 1fr 1fr;
     grid-template-rows: auto 1fr auto;
@@ -469,8 +468,7 @@ header {
   body { padding: 12px; }
   .app-container {
     max-width: 1000px;
-    height: calc(100vh - 24px);
-    height: calc(100dvh - 24px);
+    height: auto; /* 大框底边不落到底：容器按内容高，不再撑满视口 */
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto 1fr auto;
