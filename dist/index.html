@@ -1129,6 +1129,13 @@ document.querySelectorAll('input[type="number"]').forEach(el => {
   });
 });
 
+// 点空白处收起键盘、取消高亮蓝框：点到非输入/选择控件时让当前聚焦元素失焦。
+document.addEventListener("click", (e) => {
+  if (e.target.closest("input, select, textarea, button, a, label")) return;
+  const a = document.activeElement;
+  if (a && a !== document.body) a.blur();
+});
+
 render();
 </script>
 </body>
