@@ -1,6 +1,6 @@
 # B737 Baseline N1 Calculator — B737 基准 N1 计算器
 
-**Version 1.1 · Live app:** [b737n1.879546.xyz:49173](https://b737n1.879546.xyz:49173/)
+**Version 1.2 · Live app:** [b737n1.879546.xyz:49173](https://b737n1.879546.xyz:49173/)
 
 > [!CAUTION]
 > This is a planning and educational tool, not approved performance data. Always follow the current QRH, FCOM, approved performance data and company SOP. Independently verify every operational value before use.
