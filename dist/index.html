@@ -1142,9 +1142,12 @@ document.querySelectorAll("input, select").forEach(el => {
 });
 
 // 点数字框时默认全选框内数字，直接输新数字即可，不用先删旧的。
+// 用 setTimeout 稍等一下再全选，避开 iOS 键盘弹出的那一帧；已失焦就不选，免得把焦点抢回来。
 document.querySelectorAll('input[type="number"]').forEach(el => {
   el.addEventListener("focus", () => {
-    requestAnimationFrame(() => { try { el.select(); } catch (e) {} });
+    setTimeout(() => {
+      if (document.activeElement === el) { try { el.select(); } catch (e) {} }
+    }, 30);
   });
 });
 
@@ -1152,7 +1155,7 @@ document.querySelectorAll('input[type="number"]').forEach(el => {
 // 免得手指点偏一点（点在标签上）键盘没反应。
 // 同时监听 touchend：iOS 上选完下拉框后第一次点的 click 常被系统吃掉，touchend 能保证一次点空白就失焦。
 // 滑动页面松手不算点击，不收键盘也不抢聚焦。
-let touchStartX = null, touchStartY = null;
+let touchStartX = null, touchStartY = null, lastBlankTouchEndAt = 0;
 document.addEventListener("touchstart", (e) => {
   const t = e.changedTouches && e.changedTouches[0];
   touchStartX = t ? t.clientX : null;
@@ -1165,6 +1168,9 @@ function handleTap(e) {
   }
   if (e.target.closest("button, a")) return;
   if (e.target.closest("input, select, textarea")) return;
+  // 点空白收键盘后，紧跟的 click 可能是键盘收起、页面移位后的“幽灵点击”，
+  // 落到别的框上会把键盘又顶回来，600ms 内的这种 click 直接忽略。
+  if (e.type === "click" && Date.now() - lastBlankTouchEndAt < 600) return;
   const half = e.target.closest(".input-half");
   let control = half ? half.querySelector("input, select") : null;
   if (!control) {
@@ -1173,6 +1179,7 @@ function handleTap(e) {
     if (controls.length === 1) control = controls[0];
   }
   if (control) { control.focus(); return; }
+  if (e.type === "touchend") lastBlankTouchEndAt = Date.now();
   const a = document.activeElement;
   if (a && a !== document.body) a.blur();
 }
@@ -1180,8 +1187,11 @@ document.addEventListener("click", handleTap);
 document.addEventListener("touchend", handleTap);
 
 // 选完下拉框（是否/襟翼）就直接失焦，高亮当场消失，不用再点空白。
+// 稍等 100ms 再失焦，给 iOS 选单收起动画留时间；期间已切到别的框就不动它。
 document.querySelectorAll("select").forEach(el => {
-  el.addEventListener("change", () => el.blur());
+  el.addEventListener("change", () => {
+    setTimeout(() => { if (document.activeElement === el) el.blur(); }, 100);
+  });
 });
 
 render();
