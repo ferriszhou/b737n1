@@ -1,6 +1,6 @@
 # B737 Baseline N1 Calculator — B737 基准 N1 计算器
 
-**Version 1.2 · Live app:** [b737n1.879546.xyz:49173](https://b737n1.879546.xyz:49173/)
+**Version 1.3 · Live app:** [b737n1.879546.xyz:49173](https://b737n1.879546.xyz:49173/)
 
 > [!CAUTION]
 > This is a planning and educational tool, not approved performance data. Always follow the current QRH, FCOM, approved performance data and company SOP. Independently verify every operational value before use.
@@ -20,7 +20,7 @@ The app computes the B737 final-approach baseline N1 from the QRH sea-level tabl
 - 输入机型（NG/MAX）、襟翼（15/30/40）、落地重量（CDU 显示 ×1000 lb，可切 klb/t）、机场标高、温度、修正海压（hPa/inHg 切换）、地面风与 1500 ft 风（与跑道航向的夹角和风速）、下滑角，以及防冰、中到大雨/雪、RNP APCH、平原高温修正。
 - 输出修正后基准 N1、顶风/侧风分量、逐项修正明细和告警（标高超 10000 ft、地面风 ≥40 kt、风切变 |修正| ≥5、结果超出 30–90）。
 - 风切变量由页面自动算出：填好地面风和 1500 ft 风即可，不用手填。
-- 日/夜模式与重载（恢复默认值）按钮在右上角；主题选择记在本地，下次打开还在。
+- 中英文切换、日/夜模式与重载（恢复默认值）按钮在右上角；语言和主题选择记在本地，下次打开还在。第一次打开按浏览器语言自动选中文或英文。
 
 ### 计算说明（中文）
 
@@ -44,7 +44,7 @@ The app computes the B737 final-approach baseline N1 from the QRH sea-level tabl
 
 - 本页为单一 HTML 文件，无任何外部资源，保存到手机后断网也能打开使用。在 iPhone/iPad 上用 Safari 打开网站，点分享后选择“添加到主屏幕”。
 - iPad 横屏或竖屏打开时，整页以多栏排布，一屏显示全部内容，不用上下滑动；手机上保持原来的单栏版式。
-- 日间/夜间切换与重载按钮在右上角；重载是页面内复位回默认值，不重新加载页面。
+- 中英文切换、日间/夜间切换与重载按钮在右上角；重载是页面内复位回默认值，不重新加载页面。
 
 ### 本地运行
 
@@ -65,7 +65,7 @@ python3 -m http.server 4173 --directory dist
 - Enter model (NG/MAX), flap (15/30/40), landing weight (CDU display ×1000 lb, klb/t toggle), airport elevation, temperature, QNH (hPa/inHg toggle), ground wind and 1500 ft wind (angle to runway heading and speed), glide slope angle, plus anti-ice, moderate-to-heavy rain/snow, RNP APCH and plain-hot correction.
 - Outputs corrected baseline N1, headwind/crosswind components, itemized correction breakdown and alerts (elevation above 10000 ft, ground wind ≥40 kt, |shear correction| ≥5, result outside 30–90).
 - Wind shear is computed automatically from the ground wind and the 1500 ft wind — no manual entry.
-- Day/night mode and reset-to-defaults buttons are at the top right; the theme choice is stored locally.
+- Chinese/English toggle, day/night mode and reset-to-defaults buttons are at the top right; language and theme choices are stored locally. On first visit the language follows the browser language.
 
 ### Calculation notes (English)
 
@@ -89,7 +89,7 @@ python3 -m http.server 4173 --directory dist
 
 - The page is a single HTML file with no external resources; save it to the phone and it works offline. On iPhone/iPad open it in Safari, tap Share and choose "Add to Home Screen".
 - On iPad, in landscape or portrait, the whole calculator fits on one screen in a multi-column layout — no scrolling needed; phones keep the original single-column layout.
-- Day/night toggle and reset buttons are at the top right; reset restores defaults in-page without reloading.
+- Chinese/English toggle, day/night toggle and reset buttons are at the top right; reset restores defaults in-page without reloading.
 
 ### Local run
 

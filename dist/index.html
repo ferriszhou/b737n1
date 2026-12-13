@@ -98,6 +98,15 @@ header {
   cursor: pointer;
   white-space: nowrap;
 }
+/* 手机上头部放不下标题+徽标+三个按钮：藏徽标，标题和副标题不换行挤压 */
+@media (max-width: 699px) {
+  .eyebrow { display: none; }
+  .brand-group { min-width: 0; }
+  .brand-group .brand-title { font-size: 15px; white-space: nowrap; }
+  .brand-group .brand-sub { font-size: 11px; }
+  .header-actions { gap: 6px; }
+  .header-btn { padding: 4px 8px; }
+}
 .hero {
   background: var(--panel);
   border-radius: 22px;
@@ -476,8 +485,9 @@ html.light select.input-field {
   .methods-box { font-size: 11px; gap: 8px; }
   .methods-box li { margin-bottom: 3px; }
 }
-/* 窄横屏（iPad 9.7 / 10.2 英寸一类，宽 1000–1150px）：字再小一点，方法栏放宽一点。 */
-@media (min-width: 1000px) and (max-width: 1150px) and (orientation: landscape) {
+/* 窄横屏（iPad 9.7 / 10.2 / 11 英寸一类，宽 1000–1250px）：字再小一点，方法栏放宽一点。
+   上限放到 1250 是英文版的需要：英文标签长，1180 宽时不收紧会超出一屏。 */
+@media (min-width: 1000px) and (max-width: 1250px) and (orientation: landscape) {
   .app-container { grid-template-columns: 1.05fr 0.95fr 0.95fr 1.15fr; }
   .methods-box { font-size: 10px; line-height: 1.35; }
   .input-desc { font-size: 9px; }
@@ -548,12 +558,13 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
 <div class="app-container">
   <header>
     <div class="brand-group">
-      <div class="brand-title">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.2</div>
+      <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.3</div>
     </div>
     <div class="header-side">
-      <div class="eyebrow">QRH 海平面基准 · 线性插值</div>
+      <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
       <div class="header-actions">
+        <button type="button" id="langToggle" class="header-btn">EN</button>
         <button type="button" id="themeToggle" class="header-btn">☀︎ 日间</button>
         <button type="button" id="reloadBtn" class="header-btn">↻ 重载</button>
       </div>
@@ -561,21 +572,21 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   </header>
 
   <section class="hero">
-    <h1>最终进近基准 N1</h1>
-    <p>输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。</p>
+    <h1 data-i18n="heroTitle">最终进近基准 N1</h1>
+    <p data-i18n="heroDesc">输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。</p>
   </section>
 
   <div class="col col-cond">
   <section class="section cond">
-    <div class="section-header">条件</div>
+    <div class="section-header" data-i18n="secCond">条件</div>
     <div class="cond-block" id="blkAircraft">
-    <div class="subsection">飞机</div>
+    <div class="subsection" data-i18n="blkAircraft">飞机</div>
     <div class="input-grid">
       <div class="input-group">
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">机型</span>
+              <span class="input-label" data-i18n="lblModel">机型</span>
             </div>
             <span class="unit-toggle wide">
               <button type="button" id="modelNG" class="unit-btn active">NG</button>
@@ -584,7 +595,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
           </div>
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">着陆襟翼</span>
+              <span class="input-label" data-i18n="lblFlap">着陆襟翼</span>
             </div>
             <select id="flap" class="input-field">
               <option value="15">15</option>
@@ -596,7 +607,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">落地重量</span>
+              <span class="input-label" data-i18n="lblWeight">落地重量</span>
               <span class="unit-toggle">
                 <button type="button" id="unitLb" class="unit-btn active">klb</button>
                 <button type="button" id="unitT" class="unit-btn">t</button>
@@ -614,23 +625,23 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
 
     <div class="cond-block" id="blkAtmo">
-    <div class="subsection">机场与大气</div>
+    <div class="subsection" data-i18n="blkAtmo">机场与大气</div>
     <div class="input-grid">
       <div class="input-group">
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">标高</span>
+              <span class="input-label" data-i18n="lblElev">标高</span>
             </div>
             <div class="input-wrap pad-sm">
               <input type="text" inputmode="decimal" autocomplete="off" id="elevFt" class="input-field" placeholder="" value="0">
               <span class="input-unit">ft</span>
             </div>
-            <div class="input-desc">允许负标高；推荐不高于 10000 ft</div>
+            <div class="input-desc" data-i18n="elevDesc">允许负标高；推荐不高于 10000 ft</div>
           </div>
           <div class="input-half narrow">
             <div class="input-label-row">
-              <span class="input-label">温度</span>
+              <span class="input-label" data-i18n="lblTemp">温度</span>
             </div>
             <div class="input-wrap pad-sm">
               <input type="text" inputmode="decimal" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15">
@@ -640,7 +651,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
           </div>
           <div class="input-half wide">
             <div class="input-label-row">
-              <span class="input-label">修压</span>
+              <span class="input-label" data-i18n="lblQnh">修压</span>
               <span class="unit-toggle small">
                 <button type="button" id="qnhHpa" class="unit-btn active">hPa</button>
                 <button type="button" id="qnhInHg" class="unit-btn">inHg</button>
@@ -658,23 +669,23 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
 
     <div class="cond-block" id="blkWind">
-    <div class="subsection">风</div>
+    <div class="subsection" data-i18n="blkWind">风</div>
     <div class="input-grid">
       <div class="input-group">
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">地面风夹角</span>
+              <span class="input-label" data-i18n="lblWindAngle">地面风夹角</span>
             </div>
             <div class="input-wrap">
               <input type="text" inputmode="numeric" autocomplete="off" id="windAngle" class="input-field" placeholder="" value="0">
               <span class="input-unit">°</span>
             </div>
-            <div class="input-desc dash-hide">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360</div>
+            <div class="input-desc dash-hide" data-i18n="windAngleDesc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">地面风速</span>
+              <span class="input-label" data-i18n="lblWindSpd">地面风速</span>
             </div>
             <div class="input-wrap">
               <input type="text" inputmode="numeric" autocomplete="off" id="windSpd" class="input-field" placeholder="" value="0">
@@ -686,17 +697,17 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">1500 ft 风夹角</span>
+              <span class="input-label" data-i18n="lblWindAngle1500">1500 ft 风夹角</span>
             </div>
             <div class="input-wrap">
               <input type="text" inputmode="numeric" autocomplete="off" id="windAngle1500" class="input-field" placeholder="" value="0">
               <span class="input-unit">°</span>
             </div>
-            <div class="input-desc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360</div>
+            <div class="input-desc" data-i18n="windAngleDesc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">1500 ft 风速</span>
+              <span class="input-label" data-i18n="lblWindSpd1500">1500 ft 风速</span>
             </div>
             <div class="input-wrap">
               <input type="text" inputmode="numeric" autocomplete="off" id="windSpd1500" class="input-field" placeholder="" value="0">
@@ -710,39 +721,39 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
 
     <div class="cond-block" id="blkApproach">
-    <div class="subsection">进近</div>
+    <div class="subsection" data-i18n="blkApproach">进近</div>
     <div class="input-grid">
       <div class="input-group">
         <div class="input-label-row">
-          <span class="input-label">下滑角</span>
+          <span class="input-label" data-i18n="lblGlide">下滑角</span>
         </div>
         <div class="input-wrap">
           <input type="text" inputmode="decimal" autocomplete="off" id="glide" class="input-field" placeholder="" value="3">
           <span class="input-unit">°</span>
         </div>
-        <div class="input-desc dash-hide-land">2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2</div>
+        <div class="input-desc dash-hide-land" data-i18n="glideDesc">2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2</div>
       </div>
       <div class="input-group bool-group">
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">发动机防冰</span>
+              <span class="input-label" data-i18n="lblAntiIce">发动机防冰</span>
             </div>
             <select id="antiIce" class="input-field">
-              <option value="false" selected>否</option>
-              <option value="true">是</option>
+              <option value="false" selected data-i18n="optNo">否</option>
+              <option value="true" data-i18n="optYes">是</option>
             </select>
-            <div class="input-desc">开启增加 1 N1</div>
+            <div class="input-desc" data-i18n="antiIceDesc">开启增加 1 N1</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">中到大雨 / 雪</span>
+              <span class="input-label" data-i18n="lblRain">中到大雨 / 雪</span>
             </div>
             <select id="rainSnow" class="input-field">
-              <option value="false" selected>否</option>
-              <option value="true">是</option>
+              <option value="false" selected data-i18n="optNo">否</option>
+              <option value="true" data-i18n="optYes">是</option>
             </select>
-            <div class="input-desc">与防冰不重复叠加</div>
+            <div class="input-desc" data-i18n="rainDesc">与防冰不重复叠加</div>
           </div>
         </div>
       </div>
@@ -753,64 +764,60 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-label">RNP APCH</span>
             </div>
             <select id="rnp" class="input-field">
-              <option value="false" selected>否</option>
-              <option value="true">是</option>
+              <option value="false" selected data-i18n="optNo">否</option>
+              <option value="true" data-i18n="optYes">是</option>
             </select>
-            <div class="input-desc">温度相对 15℃每 10℃反向修正 1 N1</div>
+            <div class="input-desc" data-i18n="rnpDesc">温度相对 15℃每 10℃反向修正 1 N1</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label">平原高温修正</span>
+              <span class="input-label" data-i18n="lblPlainHot">平原高温修正</span>
             </div>
             <select id="plainHot" class="input-field">
-              <option value="false" selected>否</option>
-              <option value="true">是</option>
+              <option value="false" selected data-i18n="optNo">否</option>
+              <option value="true" data-i18n="optYes">是</option>
             </select>
-            <div class="input-desc">夏秋季高温平原机场减 1 N1；高原不选</div>
+            <div class="input-desc" data-i18n="plainHotDesc">夏秋季高温平原机场减 1 N1；高原不选</div>
           </div>
         </div>
       </div>
     </div>
     </div>
 
-    <div class="global-tip">
-      机场标高默认 0、温度默认 15℃、修正海压默认 1013 hPa。落地重量默认 130，下滑角默认 3.0°，夹角和风速默认 0；风切变量由 1500 ft 风和地面风自动算出，不用手填。
-    </div>
+    <div class="global-tip" data-i18n="globalTip">机场标高默认 0、温度默认 15℃、修正海压默认 1013 hPa。落地重量默认 130，下滑角默认 3.0°，夹角和风速默认 0；风切变量由 1500 ft 风和地面风自动算出，不用手填。</div>
   </section>
   </div>
 
   <div class="col col-side">
   <section class="section results">
-    <div class="section-header">计算结果</div>
+    <div class="section-header" data-i18n="secResults">计算结果</div>
     <div id="resultArea">
       <div class="empty-state">填一下落地重量，就能算出基准 N1。</div>
     </div>
   </section>
 
   <section class="section methods">
-    <div class="section-header">方法与局限</div>
+    <div class="section-header" data-i18n="secMethods">方法与局限</div>
     <div class="methods-box">
-      <div><strong>修正模型列表：</strong></div>
+      <div data-i18n-html="methodsTitle"><strong>修正模型列表：</strong></div>
       <ul>
         <li id="elevMethod">机场标高每高 1000 英尺：+1 N1</li>
-        <li>温度相对 15℃每 10℃：+1 N1</li>
-        <li>QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1</li>
-        <li>地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1</li>
-        <li>风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0</li>
-        <li>3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1</li>
-        <li>RNP APCH 温度每 10℃反向：−1 N1</li>
-        <li>防冰或中到大雨/雪：+1 N1（不重复叠加）</li>
-        <li>平原高温修正：−1 N1（高原不选）</li>
+        <li data-i18n="mTemp">温度相对 15℃每 10℃：+1 N1</li>
+        <li data-i18n="mQnh">QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1</li>
+        <li data-i18n="mGroundWind">地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1</li>
+        <li data-i18n="mShear">风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0</li>
+        <li data-i18n="mGlide">3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1</li>
+        <li data-i18n="mRnp">RNP APCH 温度每 10℃反向：−1 N1</li>
+        <li data-i18n="mAntiIce">防冰或中到大雨/雪：+1 N1（不重复叠加）</li>
+        <li data-i18n="mPlainHot">平原高温修正：−1 N1（高原不选）</li>
       </ul>
-      <div><strong>数据来源：</strong>NG：737-86N 检查单 R75 · PI-QRH.40.22 · PDF 第784页；MAX：737 MAX 检查单 R19 · PI-QRH.30.21 · PDF 第695页（磅制表换算）。查表基于 VREF+10 kt；日常无特殊情况飞 VREF+5 时，实际所需 N1 会略低于本页结果。</div>
-      <div class="disclaimer">
-        <strong>免责声明：</strong>本工具为离线估算参考，不替代 QRH、FCOM、批准性能资料及公司 SOP。实际运行以当时有效手册和飞机状态为准。
-      </div>
-      <div><strong>离线可用：</strong>本页为单一 HTML 文件，无任何外部资源，保存到设备后断网也能打开使用。</div>
+      <div data-i18n-html="sourceLine"><strong>数据来源：</strong>NG：737-86N 检查单 R75 · PI-QRH.40.22 · PDF 第784页；MAX：737 MAX 检查单 R19 · PI-QRH.30.21 · PDF 第695页（磅制表换算）。查表基于 VREF+10 kt；日常无特殊情况飞 VREF+5 时，实际所需 N1 会略低于本页结果。</div>
+      <div class="disclaimer" data-i18n-html="disclaimer"><strong>免责声明：</strong>本工具为离线估算参考，不替代 QRH、FCOM、批准性能资料及公司 SOP。实际运行以当时有效手册和飞机状态为准。</div>
+      <div data-i18n-html="offlineNote"><strong>离线可用：</strong>本页为单一 HTML 文件，无任何外部资源，保存到设备后断网也能打开使用。</div>
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.2</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.3</footer>
 </div>
 
 <script>
@@ -842,10 +849,10 @@ window.computeN1 = function(inp) {
   if (w !== null) {
     if (w < thresholds[0]) {
       base = row[0];
-      weightNote = "落地重量超出 QRH 表范围（40–80 t），按端值计算。";
+      weightNote = "range";
     } else if (w > thresholds[4]) {
       base = row[4];
-      weightNote = "落地重量超出 QRH 表范围（40–80 t），按端值计算。";
+      weightNote = "range";
     } else {
       let idx = 0;
       if (w <= thresholds[1]) idx = 0;
@@ -901,16 +908,16 @@ window.computeN1 = function(inp) {
 
   const alerts = [];
   if (elev > 10000) {
-    alerts.push("机场标高高于 10000 ft，超出 PDF 方法推荐范围，结果仅作参考。");
+    alerts.push("elev");
   }
   if (windSpd >= 40) {
-    alerts.push("地面风较强，风切变不确定性增大，请结合实际风场按需修正。");
+    alerts.push("wind");
   }
   if (Math.abs(shearCorr) >= 5) {
-    alerts.push("风切变绝对值已达到 ±5 N1，应谨慎并持续复核飞机状态。");
+    alerts.push("shear");
   }
   if (final < 30 || final > 90) {
-    alerts.push("计算结果超出常见参考区间，请重新核对输入条件。");
+    alerts.push("range");
   }
 
   return {
@@ -948,6 +955,134 @@ let weightUnit = "lb";
 let qnhUnit = "hPa";
 let modelSel = "NG";
 
+// 中英文切换：跟日间/夜间一样记在本地；第一次打开按浏览器语言，中文浏览器默认中文，其余默认英文。
+const I18N = {
+  zh: {
+    pageTitle: "B737 基准 N1 计算器",
+    brandTitle: "△ B737 基准 N1 计算器",
+    eyebrow: "QRH 海平面基准 · 线性插值",
+    heroTitle: "最终进近基准 N1",
+    heroDesc: "输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。",
+    secCond: "条件", blkAircraft: "飞机", blkAtmo: "机场与大气", blkWind: "风", blkApproach: "进近",
+    lblModel: "机型", lblFlap: "着陆襟翼", lblWeight: "落地重量",
+    lblElev: "标高", elevDesc: "允许负标高；推荐不高于 10000 ft",
+    lblTemp: "温度", lblQnh: "修压",
+    lblWindAngle: "地面风夹角", lblWindSpd: "地面风速",
+    lblWindAngle1500: "1500 ft 风夹角", lblWindSpd1500: "1500 ft 风速",
+    windAngleDesc: "0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360",
+    lblGlide: "下滑角", glideDesc: "2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2",
+    lblAntiIce: "发动机防冰", antiIceDesc: "开启增加 1 N1",
+    lblRain: "中到大雨 / 雪", rainDesc: "与防冰不重复叠加",
+    rnpDesc: "温度相对 15℃每 10℃反向修正 1 N1",
+    lblPlainHot: "平原高温修正", plainHotDesc: "夏秋季高温平原机场减 1 N1；高原不选",
+    optNo: "否", optYes: "是",
+    globalTip: "机场标高默认 0、温度默认 15℃、修正海压默认 1013 hPa。落地重量默认 130，下滑角默认 3.0°，夹角和风速默认 0；风切变量由 1500 ft 风和地面风自动算出，不用手填。",
+    secResults: "计算结果", secMethods: "方法与局限",
+    methodsTitle: "<strong>修正模型列表：</strong>",
+    mTemp: "温度相对 15℃每 10℃：+1 N1",
+    mQnh: "QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1",
+    mGroundWind: "地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1",
+    mShear: "风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0",
+    mGlide: "3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1",
+    mRnp: "RNP APCH 温度每 10℃反向：−1 N1",
+    mAntiIce: "防冰或中到大雨/雪：+1 N1（不重复叠加）",
+    mPlainHot: "平原高温修正：−1 N1（高原不选）",
+    sourceLine: "<strong>数据来源：</strong>NG：737-86N 检查单 R75 · PI-QRH.40.22 · PDF 第784页；MAX：737 MAX 检查单 R19 · PI-QRH.30.21 · PDF 第695页（磅制表换算）。查表基于 VREF+10 kt；日常无特殊情况飞 VREF+5 时，实际所需 N1 会略低于本页结果。",
+    disclaimer: "<strong>免责声明：</strong>本工具为离线估算参考，不替代 QRH、FCOM、批准性能资料及公司 SOP。实际运行以当时有效手册和飞机状态为准。",
+    offlineNote: "<strong>离线可用：</strong>本页为单一 HTML 文件，无任何外部资源，保存到设备后断网也能打开使用。",
+    elevMethodNG: "机场标高每高 1000 英尺：+1 N1",
+    elevMethodMAX: "机场标高每高 2000 英尺：+1 N1",
+    weightDescLb: 'CDU 显示 ×1000，如 130 = 130000 lb；范围 88–176 <span id="weightTonDisplay" style="color:var(--ice)"></span>',
+    weightDescT: '直接填吨数；范围 40–80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>',
+    phExample: "例如 ", approx: "约 ",
+    emptyState: "填一下落地重量，就能算出基准 N1。",
+    resultLabel: "修正后基准 N1", headwindComp: "顶风分量", crosswindComp: "侧风分量",
+    dBase: "QRH 海平面基准", dElev: "机场标高修正", dTemp: "地面温度修正", dQnh: "修正海压修正",
+    dGroundWind: "地面稳定风修正", dPlainHot: "平原高温修正", dGlide: "下滑角修正", dShear: "风切变量",
+    dAntiIce: "防冰 / 中到大雨雪", dRnp: "RNP APCH 温度修正",
+    noAlert: "无告警",
+    alertElev: "机场标高高于 10000 ft，超出 PDF 方法推荐范围，结果仅作参考。",
+    alertWind: "地面风较强，风切变不确定性增大，请结合实际风场按需修正。",
+    alertShear: "风切变绝对值已达到 ±5 N1，应谨慎并持续复核飞机状态。",
+    alertRange: "计算结果超出常见参考区间，请重新核对输入条件。",
+    weightNoteRange: "落地重量超出 QRH 表范围（40–80 t），按端值计算。",
+    themeDay: "☀︎ 日间", themeNight: "☾ 夜间", reload: "↻ 重载", langBtn: "EN"
+  },
+  en: {
+    pageTitle: "B737 Baseline N1 Calculator",
+    brandTitle: "△ B737 Baseline N1",
+    eyebrow: "QRH sea-level baseline · Linear interpolation",
+    heroTitle: "Final approach baseline N1",
+    heroDesc: "Enter the landing conditions. The QRH sea-level final-approach baseline N1 table is interpolated by weight, then each correction is applied to give a usable baseline N1.",
+    secCond: "Conditions", blkAircraft: "Aircraft", blkAtmo: "Airport & atmosphere", blkWind: "Wind", blkApproach: "Approach",
+    lblModel: "Model", lblFlap: "Landing flap", lblWeight: "Landing weight",
+    lblElev: "Elev", elevDesc: "Negative allowed; recommended ≤ 10000 ft",
+    lblTemp: "Temp", lblQnh: "QNH",
+    lblWindAngle: "Surface wind angle", lblWindSpd: "Surface wind speed",
+    lblWindAngle1500: "1500 ft wind angle", lblWindSpd1500: "1500 ft wind speed",
+    windAngleDesc: "0° = direct headwind, 90° = direct crosswind, 180° = direct tailwind; 0–360",
+    lblGlide: "Glide path angle", glideDesc: "2.5–4.0; 3.2°–3.3° −1, 3.5° −2",
+    lblAntiIce: "Engine anti-ice", antiIceDesc: "On: +1 N1",
+    lblRain: "Moderate–heavy rain / snow", rainDesc: "Not additive with anti-ice",
+    rnpDesc: "Reverses the temperature correction: 1 N1 per 10°C from 15°C",
+    lblPlainHot: "High-temp plain correction", plainHotDesc: "Hot summer/autumn plain airports: −1 N1; not for high elevation",
+    optNo: "No", optYes: "Yes",
+    globalTip: "Defaults: elevation 0, temperature 15°C, QNH 1013 hPa, landing weight 130, glide path 3.0°, wind angles and speeds 0. Wind shear is computed from the 1500 ft wind and surface wind — no manual entry.",
+    secResults: "Result", secMethods: "Method & limitations",
+    methodsTitle: "<strong>Correction model:</strong>",
+    mTemp: "Temperature: +1 N1 per 10°C above 15°C",
+    mQnh: "QNH: +1 N1 per 10 hPa below 1013.25 hPa",
+    mGroundWind: "Surface wind head/tailwind component: ±1 N1 per 10 kt",
+    mShear: "Wind shear is computed automatically (just enter the 1500 ft wind and surface wind): 1500 ft headwind component − surface headwind component; +1 N1 per 10 kt of lost headwind, −1 N1 per 5 kt of lost tailwind. With a normal 5–15 kt surface headwind the shear is small and the correction is near 0",
+    mGlide: "Glide path 3.2°–3.3°: −1 N1; 3.5°: −2 N1",
+    mRnp: "RNP APCH temperature: −1 N1 per 10°C, reversed",
+    mAntiIce: "Anti-ice or moderate–heavy rain/snow: +1 N1 (not stacked)",
+    mPlainHot: "High-temp plain correction: −1 N1 (not for high elevation)",
+    sourceLine: "<strong>Data sources:</strong> NG: 737-86N checklist R75 · PI-QRH.40.22 · PDF p.784; MAX: 737 MAX checklist R19 · PI-QRH.30.21 · PDF p.695 (converted from the lb table). The table is based on VREF+10 kt; flying VREF+5 in normal operations, the actual N1 required is slightly lower than this page's result.",
+    disclaimer: "<strong>Disclaimer:</strong> This tool is an offline estimate only. It does not replace the QRH, FCOM, approved performance data or company SOP. Always use the current manuals and the actual aircraft state.",
+    offlineNote: "<strong>Offline:</strong> This page is a single HTML file with no external resources. Save it to your device and it works without a network connection.",
+    elevMethodNG: "Airport elevation, per 1000 ft: +1 N1",
+    elevMethodMAX: "Airport elevation, per 2000 ft: +1 N1",
+    weightDescLb: 'CDU style ×1000, e.g. 130 = 130000 lb; range 88–176 <span id="weightTonDisplay" style="color:var(--ice)"></span>',
+    weightDescT: 'Enter tonnes directly; range 40–80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>',
+    phExample: "e.g. ", approx: "≈ ",
+    emptyState: "Enter the landing weight to get the baseline N1.",
+    resultLabel: "Corrected baseline N1", headwindComp: "Headwind component", crosswindComp: "Crosswind component",
+    dBase: "QRH sea-level baseline", dElev: "Elevation correction", dTemp: "Temperature correction", dQnh: "QNH correction",
+    dGroundWind: "Surface wind correction", dPlainHot: "High-temp plain correction", dGlide: "Glide path correction", dShear: "Wind shear correction",
+    dAntiIce: "Anti-ice / rain-snow", dRnp: "RNP APCH temp correction",
+    noAlert: "No alerts",
+    alertElev: "Airport elevation is above 10000 ft, beyond the recommended range of this method. Result is for reference only.",
+    alertWind: "Surface wind is strong; wind shear uncertainty is higher. Adjust for the actual wind field as needed.",
+    alertShear: "Wind shear correction has reached ±5 N1. Use caution and keep cross-checking the aircraft state.",
+    alertRange: "Result is outside the usual reference range. Please re-check the inputs.",
+    weightNoteRange: "Landing weight is outside the QRH table range (40–80 t); end value used.",
+    themeDay: "☀︎ Day", themeNight: "☾ Night", reload: "↻ Reset", langBtn: "中文"
+  }
+};
+const LANG_KEY = "b737-n1-lang";
+let currentLang = "zh";
+try {
+  const savedLang = localStorage.getItem(LANG_KEY);
+  if (savedLang === "zh" || savedLang === "en") currentLang = savedLang;
+  else if (!(((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().startsWith("zh"))) currentLang = "en";
+} catch (e) {}
+function t() { return I18N[currentLang]; }
+function applyLang() {
+  const d = t();
+  document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+  document.title = d.pageTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = d[el.getAttribute("data-i18n")]; if (v !== undefined) el.textContent = v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { const v = d[el.getAttribute("data-i18n-html")]; if (v !== undefined) el.innerHTML = v; });
+  document.getElementById("langToggle").textContent = d.langBtn;
+  document.getElementById("reloadBtn").textContent = d.reload;
+  document.getElementById("weightDesc").innerHTML = weightUnit === "lb" ? d.weightDescLb : d.weightDescT;
+  document.getElementById("weightLb").placeholder = d.phExample + (weightUnit === "lb" ? "130" : "59.4");
+  document.getElementById("qnh").placeholder = d.phExample + (qnhUnit === "hPa" ? "1013" : "29.92");
+  applyTheme(document.documentElement.classList.contains("light") ? "light" : "dark");
+  render();
+}
+
 function setModel(m) {
   if (m === modelSel) return;
   modelSel = m;
@@ -962,7 +1097,7 @@ document.getElementById("modelMAX").addEventListener("click", () => setModel("MA
 function render() {
   const model = modelSel;
   // 方法里的标高说明跟着机型走：NG 显示 1000，MAX 显示 2000。
-  document.getElementById("elevMethod").textContent = model === "MAX" ? "机场标高每高 2000 英尺：+1 N1" : "机场标高每高 1000 英尺：+1 N1";
+  document.getElementById("elevMethod").textContent = model === "MAX" ? t().elevMethodMAX : t().elevMethodNG;
   const flap = parseInt(document.getElementById("flap").value);
   // 输入框是 text+inputmode（iOS 上比 type=number 稳定），空着或填的不是数字都按没填算。
   const numVal = (id) => {
@@ -993,7 +1128,7 @@ function render() {
 
   const wtDisp = document.getElementById("weightTonDisplay");
   if (weightLb !== null && !isNaN(weightLb)) {
-    wtDisp.textContent = weightUnit === "lb" ? `(约 ${(weightLb / 2204.62262185).toFixed(1)} t)` : `(约 ${Math.round(weightLb).toLocaleString("en-US")} lb)`;
+    wtDisp.textContent = weightUnit === "lb" ? `(${t().approx}${(weightLb / 2204.62262185).toFixed(1)} t)` : `(${t().approx}${Math.round(weightLb).toLocaleString("en-US")} lb)`;
   } else {
     wtDisp.textContent = "";
   }
@@ -1005,47 +1140,48 @@ function render() {
   });
 
   if (weightLb === null || isNaN(weightLb)) {
-    resultArea.innerHTML = '<div class="empty-state">填一下落地重量，就能算出基准 N1。</div>';
+    resultArea.innerHTML = '<div class="empty-state">' + t().emptyState + '</div>';
     return;
   }
 
   let alertsHtml = "";
   if (res.alerts.length > 0) {
-    alertsHtml = res.alerts.map(a => `<div class="alert-item">${a}</div>`).join("");
+    const alertText = { elev: t().alertElev, wind: t().alertWind, shear: t().alertShear, range: t().alertRange };
+    alertsHtml = res.alerts.map(a => `<div class="alert-item">${alertText[a] || a}</div>`).join("");
   } else {
-    alertsHtml = '<div class="alert-none">无告警</div>';
+    alertsHtml = '<div class="alert-none">' + t().noAlert + '</div>';
   }
 
-  let weightNoteHtml = res.weightNote ? `<div class="weight-note">${res.weightNote}</div>` : "";
+  let weightNoteHtml = res.weightNote ? `<div class="weight-note">${t().weightNoteRange}</div>` : "";
 
   resultArea.innerHTML = `
     <div class="result-main">
-      <div class="result-main-label">修正后基准 N1</div>
+      <div class="result-main-label">${t().resultLabel}</div>
       <div class="result-main-value">${res.final.toFixed(1)}%</div>
     </div>
     
     <div class="result-grid">
       <div class="result-sub-card">
-        <div class="result-sub-label">顶风分量</div>
+        <div class="result-sub-label">${t().headwindComp}</div>
         <div class="result-sub-value">${formatSigned(res.headwind)} kt</div>
       </div>
       <div class="result-sub-card">
-        <div class="result-sub-label">侧风分量</div>
+        <div class="result-sub-label">${t().crosswindComp}</div>
         <div class="result-sub-value">${formatSigned(res.crosswind)} kt</div>
       </div>
     </div>
 
     <div class="details-list">
-      <div class="detail-row"><span>QRH 海平面基准</span><span class="detail-val">${res.base.toFixed(1)} N1</span></div>
-      <div class="detail-row"><span>机场标高修正</span><span class="detail-val">${formatSigned(res.corr.elev)} N1</span></div>
-      <div class="detail-row"><span>地面温度修正</span><span class="detail-val">${formatSigned(res.corr.temp)} N1</span></div>
-      <div class="detail-row"><span>修正海压修正</span><span class="detail-val">${formatSigned(res.corr.qnh)} N1</span></div>
-      <div class="detail-row"><span>地面稳定风修正</span><span class="detail-val">${formatSigned(res.corr.groundWind)} N1</span></div>
-      <div class="detail-row"><span>平原高温修正</span><span class="detail-val">${formatSigned(res.corr.plainHot)} N1</span></div>
-      <div class="detail-row"><span>下滑角修正</span><span class="detail-val">${formatSigned(res.corr.glide)} N1</span></div>
-      <div class="detail-row"><span>风切变量</span><span class="detail-val">${formatSigned(res.corr.shear)} N1</span></div>
-      <div class="detail-row"><span>防冰 / 中到大雨雪</span><span class="detail-val">${formatSigned(res.corr.antiIceRainSnow)} N1</span></div>
-      <div class="detail-row"><span>RNP APCH 温度修正</span><span class="detail-val">${formatSigned(res.corr.rnp)} N1</span></div>
+      <div class="detail-row"><span>${t().dBase}</span><span class="detail-val">${res.base.toFixed(1)} N1</span></div>
+      <div class="detail-row"><span>${t().dElev}</span><span class="detail-val">${formatSigned(res.corr.elev)} N1</span></div>
+      <div class="detail-row"><span>${t().dTemp}</span><span class="detail-val">${formatSigned(res.corr.temp)} N1</span></div>
+      <div class="detail-row"><span>${t().dQnh}</span><span class="detail-val">${formatSigned(res.corr.qnh)} N1</span></div>
+      <div class="detail-row"><span>${t().dGroundWind}</span><span class="detail-val">${formatSigned(res.corr.groundWind)} N1</span></div>
+      <div class="detail-row"><span>${t().dPlainHot}</span><span class="detail-val">${formatSigned(res.corr.plainHot)} N1</span></div>
+      <div class="detail-row"><span>${t().dGlide}</span><span class="detail-val">${formatSigned(res.corr.glide)} N1</span></div>
+      <div class="detail-row"><span>${t().dShear}</span><span class="detail-val">${formatSigned(res.corr.shear)} N1</span></div>
+      <div class="detail-row"><span>${t().dAntiIce}</span><span class="detail-val">${formatSigned(res.corr.antiIceRainSnow)} N1</span></div>
+      <div class="detail-row"><span>${t().dRnp}</span><span class="detail-val">${formatSigned(res.corr.rnp)} N1</span></div>
     </div>
 
     <div class="alerts-box">
@@ -1069,11 +1205,9 @@ function setWeightUnit(unit) {
   weightUnit = unit;
   document.getElementById("unitLb").classList.toggle("active", unit === "lb");
   document.getElementById("unitT").classList.toggle("active", unit === "t");
-  el.placeholder = unit === "lb" ? "例如 130" : "例如 59.4";
+  el.placeholder = t().phExample + (unit === "lb" ? "130" : "59.4");
   document.getElementById("weightUnitLabel").textContent = unit === "lb" ? "klb" : "t";
-  document.getElementById("weightDesc").innerHTML = unit === "lb"
-    ? 'CDU 显示 ×1000，如 130 = 130000 lb；范围 88–176 <span id="weightTonDisplay" style="color:var(--ice)"></span>'
-    : '直接填吨数；范围 40–80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>';
+  document.getElementById("weightDesc").innerHTML = unit === "lb" ? t().weightDescLb : t().weightDescT;
   render();
 }
 
@@ -1094,7 +1228,7 @@ function setQnhUnit(unit) {
   qnhUnit = unit;
   document.getElementById("qnhHpa").classList.toggle("active", unit === "hPa");
   document.getElementById("qnhInHg").classList.toggle("active", unit === "inHg");
-  el.placeholder = unit === "hPa" ? "例如 1013" : "例如 29.92";
+  el.placeholder = t().phExample + (unit === "hPa" ? "1013" : "29.92");
   document.getElementById("qnhUnitLabel").textContent = unit;
   document.getElementById("qnhDesc").textContent = unit === "hPa" ? "950–1050" : "28.05–31.01";
   render();
@@ -1107,7 +1241,7 @@ document.getElementById("qnhInHg").addEventListener("click", () => setQnhUnit("i
 const THEME_KEY = "b737-n1-theme";
 function applyTheme(theme) {
   document.documentElement.classList.toggle("light", theme === "light");
-  document.getElementById("themeToggle").textContent = theme === "light" ? "☾ 夜间" : "☀︎ 日间";
+  document.getElementById("themeToggle").textContent = theme === "light" ? t().themeNight : t().themeDay;
 }
 document.getElementById("themeToggle").addEventListener("click", () => {
   const next = document.documentElement.classList.contains("light") ? "dark" : "light";
@@ -1137,11 +1271,17 @@ function resetAll() {
   render();
 }
 document.getElementById("reloadBtn").addEventListener("click", resetAll);
+document.getElementById("langToggle").addEventListener("click", () => {
+  currentLang = currentLang === "zh" ? "en" : "zh";
+  try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+  applyLang();
+});
 (function initTheme() {
   let saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
   applyTheme(saved === "light" ? "light" : "dark");
 })();
+applyLang();
 
 document.querySelectorAll("input, select").forEach(el => {
   el.addEventListener("input", render);
