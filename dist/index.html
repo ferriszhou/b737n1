@@ -98,6 +98,7 @@ header {
   cursor: pointer;
   white-space: nowrap;
 }
+html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: flex-start; }
 /* 手机上头部放不下标题+徽标+三个按钮：藏徽标，标题和副标题不换行挤压 */
 @media (max-width: 699px) {
   .eyebrow { display: none; }
@@ -250,6 +251,7 @@ header {
 }
 .unit-toggle.wide {
   width: 100%;
+  height: 38px;
 }
 .unit-toggle.wide .unit-btn {
   flex: 1;
@@ -467,7 +469,10 @@ html.light select.input-field {
   .cond-block { gap: 6px; }
   .input-group { padding: 6px; gap: 5px; }
   .input-field, select.input-field { padding: 5px 10px; font-size: 16px; }
-  .input-label-row { min-height: 20px; }
+  .input-label-row { min-height: 24px; }
+  .unit-toggle.wide { height: 30px; }
+  html[lang="en"] .bool-group .input-label-row,
+  html[lang="en"] #blkWind .input-label-row { min-height: 34px; align-items: flex-start; }
   .input-desc { font-size: 10px; }
   /* 横屏机场：标高独占一行，温度和修压并排一行 */
   #blkAtmo .input-row { flex-direction: row; flex-wrap: wrap; }
@@ -492,6 +497,7 @@ html.light select.input-field {
   .methods-box { font-size: 10px; line-height: 1.35; }
   .input-desc { font-size: 9px; }
   .input-field, select.input-field { padding: 4px 10px; font-size: 16px; }
+  .unit-toggle.wide { height: 28px; }
 }
 @media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
   body { padding: 12px; }
@@ -532,7 +538,9 @@ html.light select.input-field {
   .cond-block { gap: 6px; }
   .input-group { padding: 5px; gap: 5px; }
   .input-field, select.input-field { padding: 5px 10px; font-size: 16px; }
-  .input-label-row { min-height: 20px; }
+  .input-label-row { min-height: 24px; }
+  .unit-toggle.wide { height: 30px; }
+  html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: flex-start; }
   .input-desc { font-size: 10px; }
   .section.cond > .global-tip { display: none; }
   #blkApproach .bool-group .input-desc { display: none; }
@@ -559,7 +567,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.3</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.4</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -817,7 +825,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.3</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.4</footer>
 </div>
 
 <script>
