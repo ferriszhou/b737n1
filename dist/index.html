@@ -201,8 +201,24 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 2px;
+  position: relative;
+}
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: 6px;
+  background: var(--acid);
+  transition: transform 0.25s ease, width 0.25s ease;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle-thumb { transition: none; }
 }
 .unit-btn {
+  position: relative;
+  z-index: 1;
   font-size: 11px;
   font-weight: 600;
   color: var(--muted);
@@ -214,7 +230,6 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
   line-height: 1.4;
 }
 .unit-btn.active {
-  background: var(--acid);
   color: #06111a;
 }
 .input-wrap {
@@ -569,7 +584,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.5</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.6</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -827,7 +842,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.5</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.6</footer>
 </div>
 
 <script>
@@ -1090,14 +1105,32 @@ function applyLang() {
   document.getElementById("weightLb").placeholder = d.phExample + (weightUnit === "lb" ? "130" : "59.4");
   document.getElementById("qnh").placeholder = d.phExample + (qnhUnit === "hPa" ? "1013" : "29.92");
   applyTheme(document.documentElement.classList.contains("light") ? "light" : "dark");
+  moveThumbs();
   render();
 }
+
+function moveThumbs() {
+  document.querySelectorAll(".unit-toggle").forEach(tg => {
+    let thumb = tg.querySelector(".toggle-thumb");
+    if (!thumb) {
+      thumb = document.createElement("span");
+      thumb.className = "toggle-thumb";
+      tg.insertBefore(thumb, tg.firstChild);
+    }
+    const active = tg.querySelector(".unit-btn.active");
+    if (!active) return;
+    thumb.style.width = active.offsetWidth + "px";
+    thumb.style.transform = "translateX(" + active.offsetLeft + "px)";
+  });
+}
+window.addEventListener("resize", moveThumbs);
 
 function setModel(m) {
   if (m === modelSel) return;
   modelSel = m;
   document.getElementById("modelNG").classList.toggle("active", m === "NG");
   document.getElementById("modelMAX").classList.toggle("active", m === "MAX");
+  moveThumbs();
   render();
 }
 
@@ -1218,6 +1251,7 @@ function setWeightUnit(unit) {
   el.placeholder = t().phExample + (unit === "lb" ? "130" : "59.4");
   document.getElementById("weightUnitLabel").textContent = unit === "lb" ? "klb" : "t";
   document.getElementById("weightDesc").innerHTML = unit === "lb" ? t().weightDescLb : t().weightDescT;
+  moveThumbs();
   render();
 }
 
@@ -1241,6 +1275,7 @@ function setQnhUnit(unit) {
   el.placeholder = t().phExample + (unit === "hPa" ? "1013" : "29.92");
   document.getElementById("qnhUnitLabel").textContent = unit;
   document.getElementById("qnhDesc").textContent = unit === "hPa" ? "950–1050" : "28.05–31.01";
+  moveThumbs();
   render();
 }
 
