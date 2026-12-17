@@ -600,7 +600,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.8</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.9</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -856,7 +856,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         <li data-i18n="mTemp">温度相对 15℃每 10℃：+1 N1</li>
         <li data-i18n="mQnh">QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1</li>
         <li data-i18n="mGroundWind">地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1</li>
-        <li data-i18n="mGust">风修正值：人工油门 VREF+1/2 顶风分量+(阵风−稳定风)，限 +5~+15（或标牌 −5 取低）；顺风不修正，自动油门 +5</li>
+        <li data-i18n="mGust">风修正值（着陆速度修正）：自动油门目标速度 VREF+5；人工油门 VREF + 1/2 稳定的顶风分量 +（阵风值 − 稳定风值），最小 VREF+5，最大 VREF+15 或着陆襟翼标牌速度 −5，取低者；稳定顺风或顺向阵风无需修正，目标速度 VREF+5。非正常检查单设置着陆速度时参照此法</li>
         <li data-i18n="mShear">风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0</li>
         <li data-i18n="mGlide">3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1</li>
         <li data-i18n="mRnp">RNP APCH 温度每 10℃反向：−1 N1</li>
@@ -869,7 +869,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.8</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.9</footer>
 </div>
 
 <script>
@@ -1044,7 +1044,7 @@ const I18N = {
     mTemp: "温度相对 15℃每 10℃：+1 N1",
     mQnh: "QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1",
     mGroundWind: "地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1",
-    mGust: "风修正值：人工油门 VREF+1/2 顶风分量+(阵风−稳定风)，限 +5~+15（或标牌 −5 取低）；顺风不修正，自动油门 +5",
+    mGust: "风修正值（着陆速度修正）：自动油门目标速度 VREF+5；人工油门 VREF + 1/2 稳定的顶风分量 +（阵风值 − 稳定风值），最小 VREF+5，最大 VREF+15 或着陆襟翼标牌速度 −5，取低者；稳定顺风或顺向阵风无需修正，目标速度 VREF+5。非正常检查单设置着陆速度时参照此法",
     mShear: "风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0",
     mGlide: "3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1",
     mRnp: "RNP APCH 温度每 10℃反向：−1 N1",
@@ -1097,7 +1097,7 @@ const I18N = {
     mTemp: "Temperature: +1 N1 per 10°C above 15°C",
     mQnh: "QNH: +1 N1 per 10 hPa below 1013.25 hPa",
     mGroundWind: "Surface wind head/tailwind component: ±1 N1 per 10 kt",
-    mGust: "Wind additive: manual thrust VREF + 1/2 headwind component + (gust − steady), +5 to +15 (or placard −5 if lower); none for tailwind, A/T +5",
+    mGust: "Wind additive (landing speed correction): A/T target speed VREF+5; manual thrust VREF + 1/2 steady headwind component + (gust − steady wind), minimum VREF+5, maximum VREF+15 or landing-flap placard speed −5, whichever is lower; no correction for steady tailwind or tailwind gust, target speed VREF+5. Apply the same method for non-normal checklist landing speeds",
     mShear: "Wind shear is computed automatically (just enter the 1500 ft wind and surface wind): 1500 ft headwind component − surface headwind component; +1 N1 per 10 kt of lost headwind, −1 N1 per 5 kt of lost tailwind. With a normal 5–15 kt surface headwind the shear is small and the correction is near 0",
     mGlide: "Glide path 3.2°–3.3°: −1 N1; 3.5°: −2 N1",
     mRnp: "RNP APCH temperature: −1 N1 per 10°C, reversed",
