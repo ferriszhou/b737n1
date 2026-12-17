@@ -257,6 +257,10 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
 #blkWind .input-unit {
   right: 8px;
 }
+#blkWind .input-label {
+  font-size: 12px;
+  white-space: nowrap;
+}
 .input-wrap.pad-md .input-field {
   padding-right: 36px;
 }
@@ -596,7 +600,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.7</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.8</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -712,7 +716,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label" data-i18n="lblWindAngle">地面夹角</span>
+              <span class="input-label" data-i18n="lblWindAngle">地面风夹角</span>
             </div>
             <div class="input-wrap">
               <input type="text" inputmode="numeric" autocomplete="off" id="windAngle" class="input-field" placeholder="" value="0">
@@ -722,7 +726,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
           </div>
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label" data-i18n="lblWindSpd">地面风速</span>
+              <span class="input-label" data-i18n="lblWindSpd">风速</span>
             </div>
             <div class="input-wrap">
               <input type="text" inputmode="numeric" autocomplete="off" id="windSpd" class="input-field" placeholder="" value="0">
@@ -732,7 +736,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
           </div>
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label" data-i18n="lblWindGust">地面阵风</span>
+              <span class="input-label" data-i18n="lblWindGust">阵风</span>
             </div>
             <div class="input-wrap">
               <input type="text" inputmode="numeric" autocomplete="off" id="windGust" class="input-field" placeholder="" value="0">
@@ -865,7 +869,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.7</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.8</footer>
 </div>
 
 <script>
@@ -1025,7 +1029,7 @@ const I18N = {
     lblModel: "机型", lblFlap: "着陆襟翼", lblWeight: "落地重量",
     lblElev: "标高", elevDesc: "允许负标高；推荐不高于 10000 ft",
     lblTemp: "温度", lblQnh: "修压",
-    lblWindAngle: "地面夹角", lblWindSpd: "地面风速", lblWindGust: "地面阵风", windGustDesc: "无阵风填 0",
+    lblWindAngle: "地面风夹角", lblWindSpd: "风速", lblWindGust: "阵风", windGustDesc: "无阵风填 0",
     lblWindAngle1500: "1500 ft 风夹角", lblWindSpd1500: "1500 ft 风速",
     windAngleDesc: "0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360",
     lblGlide: "下滑角", glideDesc: "2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2",
@@ -1078,7 +1082,7 @@ const I18N = {
     lblModel: "Model", lblFlap: "Landing flap", lblWeight: "Landing weight",
     lblElev: "Elev", elevDesc: "Negative allowed; recommended ≤ 10000 ft",
     lblTemp: "Temp", lblQnh: "QNH",
-    lblWindAngle: "Angle", lblWindSpd: "Speed", lblWindGust: "Gust", windGustDesc: "0 if no gust",
+    lblWindAngle: "Sfc angle", lblWindSpd: "Speed", lblWindGust: "Gust", windGustDesc: "0 if no gust",
     lblWindAngle1500: "1500 ft wind angle", lblWindSpd1500: "1500 ft wind speed",
     windAngleDesc: "0° = direct headwind, 90° = direct crosswind, 180° = direct tailwind; 0–360",
     lblGlide: "Glide path angle", glideDesc: "2.5–4.0; 3.2°–3.3° −1, 3.5° −2",
