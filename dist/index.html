@@ -251,6 +251,12 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
 .input-wrap.pad-sm .input-field {
   padding-right: 30px;
 }
+#blkWind .input-wrap .input-field {
+  padding-right: 30px;
+}
+#blkWind .input-unit {
+  right: 8px;
+}
 .input-wrap.pad-md .input-field {
   padding-right: 36px;
 }
@@ -348,7 +354,7 @@ html.light select.input-field {
 }
 .result-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 .result-sub-card {
@@ -363,9 +369,15 @@ html.light select.input-field {
   color: var(--muted);
 }
 .result-sub-value {
-  font-size: 16px;
+  font-size: 15px;
+  white-space: nowrap;
   font-weight: 600;
   color: var(--paper);
+  margin-top: 2px;
+}
+.result-sub-note {
+  font-size: 10px;
+  color: var(--muted);
   margin-top: 2px;
 }
 .empty-state {
@@ -584,7 +596,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.6</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.7</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -700,7 +712,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         <div class="input-row">
           <div class="input-half">
             <div class="input-label-row">
-              <span class="input-label" data-i18n="lblWindAngle">地面风夹角</span>
+              <span class="input-label" data-i18n="lblWindAngle">地面夹角</span>
             </div>
             <div class="input-wrap">
               <input type="text" inputmode="numeric" autocomplete="off" id="windAngle" class="input-field" placeholder="" value="0">
@@ -717,6 +729,16 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-unit">kt</span>
             </div>
             <div class="input-desc">0–100</div>
+          </div>
+          <div class="input-half">
+            <div class="input-label-row">
+              <span class="input-label" data-i18n="lblWindGust">地面阵风</span>
+            </div>
+            <div class="input-wrap">
+              <input type="text" inputmode="numeric" autocomplete="off" id="windGust" class="input-field" placeholder="" value="0">
+              <span class="input-unit">kt</span>
+            </div>
+            <div class="input-desc" data-i18n="windGustDesc">无阵风填 0</div>
           </div>
         </div>
         <div class="input-row">
@@ -830,6 +852,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         <li data-i18n="mTemp">温度相对 15℃每 10℃：+1 N1</li>
         <li data-i18n="mQnh">QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1</li>
         <li data-i18n="mGroundWind">地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1</li>
+        <li data-i18n="mGust">风修正值：人工油门 VREF+1/2 顶风分量+(阵风−稳定风)，限 +5~+15（或标牌 −5 取低）；顺风不修正，自动油门 +5</li>
         <li data-i18n="mShear">风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0</li>
         <li data-i18n="mGlide">3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1</li>
         <li data-i18n="mRnp">RNP APCH 温度每 10℃反向：−1 N1</li>
@@ -842,7 +865,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.6</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.7</footer>
 </div>
 
 <script>
@@ -900,6 +923,7 @@ window.computeN1 = function(inp) {
   const windSpd = inp.windSpd !== null ? inp.windSpd : 0;
   const windAngle1500 = inp.windAngle1500 !== null ? inp.windAngle1500 : 0;
   const windSpd1500 = inp.windSpd1500 !== null ? inp.windSpd1500 : 0;
+  const windGust = inp.windGust !== null ? inp.windGust : 0;
   const glide = inp.glide !== null ? inp.glide : 3.0;
 
   const elevCorr = inp.model === "MAX" ? elev / 2000 : elev / 1000;
@@ -911,6 +935,14 @@ window.computeN1 = function(inp) {
   const crosswind = windSpd * Math.sin(rad);
 
   const groundWindCorr = headwind / 10;
+
+  // 着陆速度风修正（人工油门）：VREF + 1/2 稳定顶风分量 +（阵风 − 稳定风），
+  // 最小 +5、最大 +15；稳定顺风不修正。标牌速度 −5 上限需结合 VREF 自行核对。
+  let vrefAdd = 5;
+  if (headwind > 0) {
+    vrefAdd = Math.round(headwind / 2 + Math.max(0, windGust - windSpd));
+    vrefAdd = Math.min(15, Math.max(5, vrefAdd));
+  }
 
   // 风切变 = 1500 ft 顶风分量 − 地面顶风分量；失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1。
   const hw1500 = windSpd1500 * Math.cos(windAngle1500 * Math.PI / 180);
@@ -951,6 +983,7 @@ window.computeN1 = function(inp) {
     final,
     headwind,
     crosswind,
+    vrefAdd,
     weightT,
     hw1500,
     shear,
@@ -992,7 +1025,7 @@ const I18N = {
     lblModel: "机型", lblFlap: "着陆襟翼", lblWeight: "落地重量",
     lblElev: "标高", elevDesc: "允许负标高；推荐不高于 10000 ft",
     lblTemp: "温度", lblQnh: "修压",
-    lblWindAngle: "地面风夹角", lblWindSpd: "地面风速",
+    lblWindAngle: "地面夹角", lblWindSpd: "地面风速", lblWindGust: "地面阵风", windGustDesc: "无阵风填 0",
     lblWindAngle1500: "1500 ft 风夹角", lblWindSpd1500: "1500 ft 风速",
     windAngleDesc: "0° = 正顶风，90° = 正侧风，180° = 正顺风；0–360",
     lblGlide: "下滑角", glideDesc: "2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2",
@@ -1007,6 +1040,7 @@ const I18N = {
     mTemp: "温度相对 15℃每 10℃：+1 N1",
     mQnh: "QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1",
     mGroundWind: "地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1",
+    mGust: "风修正值：人工油门 VREF+1/2 顶风分量+(阵风−稳定风)，限 +5~+15（或标牌 −5 取低）；顺风不修正，自动油门 +5",
     mShear: "风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0",
     mGlide: "3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1",
     mRnp: "RNP APCH 温度每 10℃反向：−1 N1",
@@ -1022,6 +1056,7 @@ const I18N = {
     phExample: "例如 ", approx: "约 ",
     emptyState: "填一下落地重量，就能算出基准 N1。",
     resultLabel: "修正后基准 N1", headwindComp: "顶风分量", crosswindComp: "侧风分量",
+    windAdditive: "风修正值",
     dBase: "QRH 海平面基准", dElev: "机场标高修正", dTemp: "地面温度修正", dQnh: "修正海压修正",
     dGroundWind: "地面稳定风修正", dPlainHot: "平原高温修正", dGlide: "下滑角修正", dShear: "风切变量",
     dAntiIce: "防冰 / 中到大雨雪", dRnp: "RNP APCH 温度修正",
@@ -1043,7 +1078,7 @@ const I18N = {
     lblModel: "Model", lblFlap: "Landing flap", lblWeight: "Landing weight",
     lblElev: "Elev", elevDesc: "Negative allowed; recommended ≤ 10000 ft",
     lblTemp: "Temp", lblQnh: "QNH",
-    lblWindAngle: "Sfc wind angle", lblWindSpd: "Sfc wind speed",
+    lblWindAngle: "Angle", lblWindSpd: "Speed", lblWindGust: "Gust", windGustDesc: "0 if no gust",
     lblWindAngle1500: "1500 ft wind angle", lblWindSpd1500: "1500 ft wind speed",
     windAngleDesc: "0° = direct headwind, 90° = direct crosswind, 180° = direct tailwind; 0–360",
     lblGlide: "Glide path angle", glideDesc: "2.5–4.0; 3.2°–3.3° −1, 3.5° −2",
@@ -1058,6 +1093,7 @@ const I18N = {
     mTemp: "Temperature: +1 N1 per 10°C above 15°C",
     mQnh: "QNH: +1 N1 per 10 hPa below 1013.25 hPa",
     mGroundWind: "Surface wind head/tailwind component: ±1 N1 per 10 kt",
+    mGust: "Wind additive: manual thrust VREF + 1/2 headwind component + (gust − steady), +5 to +15 (or placard −5 if lower); none for tailwind, A/T +5",
     mShear: "Wind shear is computed automatically (just enter the 1500 ft wind and surface wind): 1500 ft headwind component − surface headwind component; +1 N1 per 10 kt of lost headwind, −1 N1 per 5 kt of lost tailwind. With a normal 5–15 kt surface headwind the shear is small and the correction is near 0",
     mGlide: "Glide path 3.2°–3.3°: −1 N1; 3.5°: −2 N1",
     mRnp: "RNP APCH temperature: −1 N1 per 10°C, reversed",
@@ -1073,6 +1109,7 @@ const I18N = {
     phExample: "e.g. ", approx: "≈ ",
     emptyState: "Enter the landing weight to get the baseline N1.",
     resultLabel: "Corrected baseline N1", headwindComp: "Headwind component", crosswindComp: "Crosswind component",
+    windAdditive: "Wind additive",
     dBase: "QRH sea-level baseline", dElev: "Elevation correction", dTemp: "Temperature correction", dQnh: "QNH correction",
     dGroundWind: "Surface wind correction", dPlainHot: "High-temp plain correction", dGlide: "Glide path correction", dShear: "Wind shear correction",
     dAntiIce: "Anti-ice / rain-snow", dRnp: "RNP APCH temp correction",
@@ -1162,6 +1199,7 @@ function render() {
   const windSpd = numVal("windSpd");
   const windAngle1500 = numVal("windAngle1500");
   const windSpd1500 = numVal("windSpd1500");
+  const windGust = numVal("windGust");
   const glide = numVal("glide");
 
   const rnp = document.getElementById("rnp").value === "true";
@@ -1179,7 +1217,7 @@ function render() {
   const resultArea = document.getElementById("resultArea");
 
   const res = window.computeN1({
-    model, flap, weightLb, elevFt, tempC, qnh, windAngle, windSpd, windAngle1500, windSpd1500, glide, rnp, antiIce, rainSnow, plainHot
+    model, flap, weightLb, elevFt, tempC, qnh, windAngle, windSpd, windAngle1500, windSpd1500, windGust, glide, rnp, antiIce, rainSnow, plainHot
   });
 
   if (weightLb === null || isNaN(weightLb)) {
@@ -1211,6 +1249,10 @@ function render() {
       <div class="result-sub-card">
         <div class="result-sub-label">${t().crosswindComp}</div>
         <div class="result-sub-value">${formatSigned(res.crosswind)} kt</div>
+      </div>
+      <div class="result-sub-card">
+        <div class="result-sub-label">${t().windAdditive}</div>
+        <div class="result-sub-value">VREF+${res.vrefAdd}</div>
       </div>
     </div>
 
@@ -1306,6 +1348,7 @@ function resetAll() {
   document.getElementById("qnh").value = "1013";
   document.getElementById("windAngle").value = "0";
   document.getElementById("windSpd").value = "0";
+  document.getElementById("windGust").value = "0";
   document.getElementById("windAngle1500").value = "0";
   document.getElementById("windSpd1500").value = "0";
   document.getElementById("glide").value = "3";
