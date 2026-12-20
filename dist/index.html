@@ -36,6 +36,9 @@ html.light .unit-btn.active {
   color: #ffffff;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+html, body {
+  overscroll-behavior-y: none;
+}
 body {
   background-color: var(--navy);
   color: var(--paper);
@@ -600,7 +603,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.9</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.10</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -869,7 +872,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.9</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.10</footer>
 </div>
 
 <script>
@@ -1449,6 +1452,13 @@ if (window.visualViewport) {
 }
 
 render();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
