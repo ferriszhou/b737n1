@@ -798,7 +798,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-label" data-i18n="lblWindAngle1500">1500 ft 风夹角</span>
             </div>
             <div class="input-wrap">
-              <input type="text" inputmode="numeric" autocomplete="off" id="windAngle1500" class="input-field" placeholder="" value="0">
+              <input type="text" inputmode="numeric" autocomplete="off" id="windAngle1500" class="input-field" placeholder="—" value="">
               <span class="input-unit">°</span>
             </div>
             <div class="input-desc" data-i18n="windAngleDesc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–180</div>
@@ -808,7 +808,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-label" data-i18n="lblWindSpd1500">1500 ft 风速</span>
             </div>
             <div class="input-wrap">
-              <input type="text" inputmode="numeric" autocomplete="off" id="windSpd1500" class="input-field" placeholder="" value="0">
+              <input type="text" inputmode="numeric" autocomplete="off" id="windSpd1500" class="input-field" placeholder="—" value="">
               <span class="input-unit">kt</span>
             </div>
             <div class="input-desc">0–100</div>
@@ -1029,7 +1029,8 @@ window.computeN1 = function(inp) {
 
   // 风切变 = 1500 ft 顶风分量 − 地面顶风分量；失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1。
   const hw1500 = windSpd1500 * Math.cos(windAngle1500 * Math.PI / 180);
-  const shear = hw1500 - headwind;
+  // 1500 ft 风没填（任一为空）时切变按 0，不修正，避免只填地面风算出假切变。
+  const shear = (inp.windAngle1500 === null || inp.windSpd1500 === null) ? 0 : hw1500 - headwind;
   const shearCorr = shear >= 0 ? shear / 10 : shear / 5;
   const plainHotCorr = inp.plainHot ? -1 : 0;
 
@@ -1493,8 +1494,8 @@ function resetAll() {
   document.getElementById("windAngle").value = "0";
   document.getElementById("windSpd").value = "0";
   document.getElementById("windGust").value = "0";
-  document.getElementById("windAngle1500").value = "0";
-  document.getElementById("windSpd1500").value = "0";
+  document.getElementById("windAngle1500").value = "";
+  document.getElementById("windSpd1500").value = "";
   document.getElementById("glide").value = "3"; document.getElementById("glideVal").innerHTML = '3.0° <span style="font-size:11px;color:var(--muted);position:relative;top:1px">↻</span>';
   setBool("antiIce", false); setBool("rainSnow", false);
   setBool("rnp", false); setBool("plainHot", false);
@@ -1583,7 +1584,7 @@ document.getElementById("glidePlus").addEventListener("click", () => stepGlide(0
 // 默认 0 的框删空后，失焦（点别处/收键盘）自动变回 0；还在框内编辑时保持空着。
 const blurDefaults = {
   elevFt: () => "100", windAngle: () => "0", windSpd: () => "0", windGust: () => "0",
-  windAngle1500: () => "0", windSpd1500: () => "0",
+  windAngle1500: () => "", windSpd1500: () => "",
   tempC: () => "15", glide: () => "3",
   qnh: () => qnhUnit === "hPa" ? "1013" : "29.91",
   weightLb: () => weightUnit === "lb" ? "130" : "59.0"
