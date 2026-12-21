@@ -319,6 +319,7 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
 .input-field:focus {
   border-color: var(--ice);
 }
+.input-field.invalid { border-color: var(--danger) !important; }
 /* 下拉框箭头：系统默认箭头在夜间深底上看不清，改用自定义箭头，颜色跟聚焦蓝边一致。 */
 select.input-field {
   -webkit-appearance: none;
@@ -1261,6 +1262,29 @@ function render() {
   const windGust = numVal("windGust");
   const glide = numVal("glide");
 
+  // 超范围/非数字输入：框标红 + 结果区告警（仍计算，但明确提示不可信）。
+  const ranges = {
+    weightLb: weightUnit === "lb" ? [88, 176] : [40, 80],
+    elevFt: [-2000, 10000], tempC: [-40, 50],
+    qnh: qnhUnit === "hPa" ? [950, 1050] : [28.05, 31.01],
+    windAngle: [0, 360], windSpd: [0, 100], windGust: [0, 100],
+    windAngle1500: [0, 360], windSpd1500: [0, 100], glide: [2.5, 4.0]
+  };
+  const fieldNames = {
+    zh: { weightLb: "落地重量", elevFt: "标高", tempC: "温度", qnh: "修压", windAngle: "地面风夹角", windSpd: "风速", windGust: "阵风", windAngle1500: "1500 ft 风夹角", windSpd1500: "1500 ft 风速", glide: "下滑角" },
+    en: { weightLb: "Landing weight", elevFt: "Elev", tempC: "Temp", qnh: "QNH", windAngle: "Sfc angle", windSpd: "Speed", windGust: "Gust", windAngle1500: "1500 ft wind angle", windSpd1500: "1500 ft wind speed", glide: "Glide path angle" }
+  };
+  const invalidFields = [];
+  for (const id in ranges) {
+    const el = document.getElementById(id);
+    const raw = el.value.trim();
+    const v = numVal(id);
+    const bad = (raw !== "" && raw !== "-" && raw !== "." && raw !== "-." && v === null) ||
+      (v !== null && (v < ranges[id][0] || v > ranges[id][1]));
+    el.classList.toggle("invalid", bad);
+    if (bad) invalidFields.push(fieldNames[currentLang][id] || id);
+  }
+
   const rnp = document.getElementById("rnp").value === "true";
   const antiIce = document.getElementById("antiIce").value === "true";
   const rainSnow = document.getElementById("rainSnow").value === "true";
@@ -1285,10 +1309,13 @@ function render() {
   }
 
   let alertsHtml = "";
+  if (invalidFields.length > 0) {
+    alertsHtml += `<div class="alert-item">${currentLang === "zh" ? "输入超出合理范围：" : "Input out of range: "}${invalidFields.join(currentLang === "zh" ? "、" : ", ")}${currentLang === "zh" ? "，结果不可信" : " — result not reliable"}</div>`;
+  }
   if (res.alerts.length > 0) {
     const alertText = { elev: t().alertElev, wind: t().alertWind, shear: t().alertShear, range: t().alertRange };
-    alertsHtml = res.alerts.map(a => `<div class="alert-item">${alertText[a] || a}</div>`).join("");
-  } else {
+    alertsHtml += res.alerts.map(a => `<div class="alert-item">${alertText[a] || a}</div>`).join("");
+  } else if (invalidFields.length === 0) {
     alertsHtml = '<div class="alert-none">' + t().noAlert + '</div>';
   }
 
