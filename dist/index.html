@@ -592,7 +592,7 @@ html.light select.input-field {
   .methods-box { font-size: 11px; gap: 8px; }
   .methods-box li { margin-bottom: 3px; }
 }
-/* 窄横屏（iPad 9.7 / 10.2 / 11 英寸一类，宽 1000–1250px）：字再小一点，方法栏放宽一点。
+/* 窄横屏（iPad 9.7 / 10.2 / 11 英寸一类，宽 1000 ~ 1250px）：字再小一点，方法栏放宽一点。
    上限放到 1250 是英文版的需要：英文标签长，1180 宽时不收紧会超出一屏。 */
 @media (min-width: 1000px) and (max-width: 1250px) and (orientation: landscape) {
   .app-container { grid-template-columns: 1.05fr 0.95fr 0.95fr 1.15fr; }
@@ -738,7 +738,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="decimal" autocomplete="off" id="weightLb" class="input-field" placeholder="例如 130" value="130">
               <span class="input-unit" id="weightUnitLabel">klb</span>
             </div>
-            <div class="input-desc" id="weightDesc">CDU 显示 ×1000，如 130 = 130000 lb；范围 88–176 <span id="weightTonDisplay" style="color:var(--ice)"></span></div>
+            <div class="input-desc" id="weightDesc">CDU 显示 ×1000，如 130 = 130000 lb；范围 88 ~ 176 <span id="weightTonDisplay" style="color:var(--ice)"></span></div>
           </div>
         </div>
       </div>
@@ -759,7 +759,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="numeric" autocomplete="off" id="elevFt" class="input-field" placeholder="" value="100">
               <span class="input-unit">ft</span>
             </div>
-            <div class="input-desc" data-i18n="elevDesc">0–10000 ft</div>
+            <div class="input-desc" data-i18n="elevDesc">0 ~ 10000 ft</div>
           </div>
           <div class="input-half narrow">
             <div class="input-label-row">
@@ -787,7 +787,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="decimal" autocomplete="off" id="qnh" class="input-field" placeholder="例如 1013" value="1013">
               <span class="input-unit" id="qnhUnitLabel">hPa</span>
             </div>
-            <div class="input-desc dash-hide-land" id="qnhDesc">950–1050 hPa</div>
+            <div class="input-desc dash-hide-land" id="qnhDesc">950 ~ 1050 hPa</div>
           </div>
         </div>
       </div>
@@ -807,7 +807,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="numeric" autocomplete="off" id="windAngle" class="input-field" placeholder="" value="0">
               <span class="input-unit">°</span>
             </div>
-            <div class="input-desc dash-hide" data-i18n="windAngleDesc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–180°</div>
+            <div class="input-desc dash-hide" data-i18n="windAngleDesc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0 ~ 180°</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
@@ -817,7 +817,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="numeric" autocomplete="off" id="windSpd" class="input-field" placeholder="" value="0">
               <span class="input-unit">kt</span>
             </div>
-            <div class="input-desc">0–50 kt</div>
+            <div class="input-desc">0 ~ 50 kt</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
@@ -838,7 +838,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="numeric" autocomplete="off" id="windAngle1500" class="input-field" placeholder="—" value="">
               <span class="input-unit">°</span>
             </div>
-            <div class="input-desc" data-i18n="windAngleDesc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0–180°</div>
+            <div class="input-desc" data-i18n="windAngleDesc">0° = 正顶风，90° = 正侧风，180° = 正顺风；0 ~ 180°</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
@@ -848,7 +848,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="numeric" autocomplete="off" id="windSpd1500" class="input-field" placeholder="—" value="">
               <span class="input-unit">kt</span>
             </div>
-            <div class="input-desc">0–80 kt</div>
+            <div class="input-desc">0 ~ 80 kt</div>
           </div>
         </div>
       </div>
@@ -868,7 +868,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
           <button type="button" id="glidePlus" aria-label="+0.1">+</button>
           <input type="hidden" id="glide" value="3">
         </div>
-        <div class="input-desc dash-hide-land" data-i18n="glideDesc">2.5°–4.0°；3.2°–3.3° 减 1，3.5° 减 2；2.7°–2.8° 加 1，2.5° 加 2</div>
+        <div class="input-desc dash-hide-land" data-i18n="glideDesc">2.5° ~ 4.0°；3.2° ~ 3.3° 减 1，3.5° 减 2；2.7° ~ 2.8° 加 1，2.5° 加 2</div>
       </div>
       <div class="input-group bool-group">
         <div class="input-row">
@@ -943,8 +943,8 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         <li data-i18n="mQnh">QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1</li>
         <li data-i18n="mGroundWind">地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1</li>
         <li data-i18n="mGust">风修正值（着陆速度修正）：自动油门目标速度 VREF+5；人工油门 VREF + 1/2 稳定的顶风分量 +（阵风值 − 稳定风值），最小 VREF+5，最大 VREF+15 或着陆襟翼标牌速度 −5，取低者（页面已按全重查 QRH VREF 表并自动卡上限）；稳定顺风或顺向阵风无需修正，目标速度 VREF+5。非正常检查单设置着陆速度时参照此法</li>
-        <li data-i18n="mShear">风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0</li>
-        <li data-i18n="mGlide">下滑角 3.2°–3.3°：−1 N1，3.5°：−2 N1；2.7°–2.8°：+1 N1，2.5°：+2 N1（浅下滑角为对称外推）</li>
+        <li data-i18n="mShear">风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5 ~ 15 节时切变小，修正接近 0</li>
+        <li data-i18n="mGlide">下滑角 3.2° ~ 3.3°：−1 N1，3.5°：−2 N1；2.7° ~ 2.8°：+1 N1，2.5°：+2 N1（浅下滑角为对称外推）</li>
         <li data-i18n="mRnp">RNP APCH 温度每 10℃反向：−1 N1</li>
         <li data-i18n="mAntiIce">防冰或中到大雨/雪：+1 N1（不重复叠加）</li>
         <li data-i18n="mPlainHot">平原高温修正：−1 N1（高原不选）</li>
@@ -1072,7 +1072,7 @@ window.computeN1 = function(inp) {
   const plainHotCorr = inp.plainHot ? -1 : 0;
 
   let glideCorr = 0;
-  // 分档连续：≥3.45° 减 2，3.15°–3.45° 减 1，≤2.55° 加 2，2.55°–2.85° 加 1（浅侧为对称外推）
+  // 分档连续：≥3.45° 减 2，3.15° ~ 3.45° 减 1，≤2.55° 加 2，2.55° ~ 2.85° 加 1（浅侧为对称外推）
   if (glide >= 3.45) {
     glideCorr = -2;
   } else if (glide >= 3.15) {
@@ -1174,12 +1174,12 @@ const I18N = {
     heroDesc: "输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。",
     secCond: "条件", blkAircraft: "飞机", blkAtmo: "机场与大气", blkWind: "风", blkApproach: "进近",
     lblModel: "机型", lblFlap: "着陆襟翼", lblWeight: "落地重量",
-    lblElev: "标高", elevDesc: "0–10000 ft",
+    lblElev: "标高", elevDesc: "0 ~ 10000 ft",
     lblTemp: "温度", lblQnh: "修压",
     lblWindAngle: "地面风夹角", lblWindSpd: "风速", lblWindGust: "阵风", windGustDesc: "无阵风不填",
     lblWindAngle1500: "1500 ft 风夹角", lblWindSpd1500: "1500 ft 风速",
-    windAngleDesc: "0° = 正顶风，90° = 正侧风，180° = 正顺风；0–180°",
-    lblGlide: "下滑角", glideDesc: "2.5°–4.0°；3.2°–3.3° 减 1，3.5° 减 2；2.7°–2.8° 加 1，2.5° 加 2",
+    windAngleDesc: "0° = 正顶风，90° = 正侧风，180° = 正顺风；0 ~ 180°",
+    lblGlide: "下滑角", glideDesc: "2.5° ~ 4.0°；3.2° ~ 3.3° 减 1，3.5° 减 2；2.7° ~ 2.8° 加 1，2.5° 加 2",
     lblAntiIce: "发动机防冰", antiIceDesc: "开启增加 1 N1",
     lblRain: "中到大雨 / 雪", rainDesc: "与防冰不重复叠加",
     rnpDesc: "温度相对 15℃每 10℃反向修正 1 N1",
@@ -1192,8 +1192,8 @@ const I18N = {
     mQnh: "QNH 相对 1013.25 hPa 每低 10 hPa：+1 N1",
     mGroundWind: "地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1",
     mGust: "风修正值（着陆速度修正）：自动油门目标速度 VREF+5；人工油门 VREF + 1/2 稳定的顶风分量 +（阵风值 − 稳定风值），最小 VREF+5，最大 VREF+15 或着陆襟翼标牌速度 −5，取低者（页面已按全重查 QRH VREF 表并自动卡上限）；稳定顺风或顺向阵风无需修正，目标速度 VREF+5。非正常检查单设置着陆速度时参照此法",
-    mShear: "风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0",
-    mGlide: "下滑角 3.2°–3.3°：−1 N1，3.5°：−2 N1；2.7°–2.8°：+1 N1，2.5°：+2 N1（浅下滑角为对称外推）",
+    mShear: "风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5 ~ 15 节时切变小，修正接近 0",
+    mGlide: "下滑角 3.2° ~ 3.3°：−1 N1，3.5°：−2 N1；2.7° ~ 2.8°：+1 N1，2.5°：+2 N1（浅下滑角为对称外推）",
     mRnp: "RNP APCH 温度每 10℃反向：−1 N1",
     mAntiIce: "防冰或中到大雨/雪：+1 N1（不重复叠加）",
     mPlainHot: "平原高温修正：−1 N1（高原不选）",
@@ -1202,8 +1202,8 @@ const I18N = {
     offlineNote: "<strong>离线可用：</strong>本页为单一 HTML 文件，无任何外部资源，保存到设备后断网也能打开使用。",
     elevMethodNG: "机场标高每高 1000 英尺：+1 N1",
     elevMethodMAX: "机场标高每高 2000 英尺：+1 N1",
-    weightDescLb: 'CDU 显示 ×1000，如 130 = 130000 lb；范围 88–176 <span id="weightTonDisplay" style="color:var(--ice)"></span>',
-    weightDescT: '直接填吨数；范围 40–80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>',
+    weightDescLb: 'CDU 显示 ×1000，如 130 = 130000 lb；范围 88 ~ 176 <span id="weightTonDisplay" style="color:var(--ice)"></span>',
+    weightDescT: '直接填吨数；范围 40 ~ 80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>',
     phExample: "例如 ", approx: "约 ",
     emptyState: "填一下落地重量，就能算出基准 N1。",
     resultLabel: "修正后基准 N1（对应 VREF+10）", headwindComp: "顶风分量", crosswindComp: "侧风分量",
@@ -1216,7 +1216,7 @@ const I18N = {
     alertWind: "地面风较强，风切变不确定性增大，请结合实际风场按需修正。",
     alertShear: "风切变绝对值已达到 ±5 N1，应谨慎并持续复核飞机状态。",
     alertRange: "计算结果超出常见参考区间，请重新核对输入条件。",
-    weightNoteRange: "落地重量超出 QRH 表范围（40–80 t），按端值计算。",
+    weightNoteRange: "落地重量超出 QRH 表范围（40 ~ 80 t），按端值计算。",
     themeDay: "☀︎ 日间", themeNight: "☾ 夜间", reload: "↻ 重载", langBtn: "EN"
   },
   en: {
@@ -1230,12 +1230,12 @@ const I18N = {
     heroDesc: "Enter the landing conditions. The QRH sea-level final-approach baseline N1 table is interpolated by weight, then each correction is applied to give a usable baseline N1.",
     secCond: "Conditions", blkAircraft: "Aircraft", blkAtmo: "Airport & atmosphere", blkWind: "Wind", blkApproach: "Approach",
     lblModel: "Model", lblFlap: "Flap", lblWeight: "Landing weight",
-    lblElev: "Elev", elevDesc: "0–10000 ft",
+    lblElev: "Elev", elevDesc: "0 ~ 10000 ft",
     lblTemp: "Temp", lblQnh: "QNH",
     lblWindAngle: "Sfc angle", lblWindSpd: "Speed", lblWindGust: "Gust", windGustDesc: "Leave blank if no gust",
     lblWindAngle1500: "1500 ft wind angle", lblWindSpd1500: "1500 ft wind speed",
-    windAngleDesc: "0° = direct headwind, 90° = direct crosswind, 180° = direct tailwind; 0–180°",
-    lblGlide: "Glide path angle", glideDesc: "2.5°–4.0°; 3.2°–3.3° −1, 3.5° −2",
+    windAngleDesc: "0° = direct headwind, 90° = direct crosswind, 180° = direct tailwind; 0 ~ 180°",
+    lblGlide: "Glide path angle", glideDesc: "2.5° ~ 4.0°; 3.2° ~ 3.3° −1, 3.5° −2",
     lblAntiIce: "Engine anti-ice", antiIceDesc: "On: +1 N1",
     lblRain: "Moderate–heavy rain / snow", rainDesc: "Not additive with anti-ice",
     rnpDesc: "Reverses the temperature correction: 1 N1 per 10°C from 15°C",
@@ -1249,7 +1249,7 @@ const I18N = {
     mGroundWind: "Surface wind head/tailwind component: ±1 N1 per 10 kt",
     mGust: "Wind additive: A/T VREF+5; manual VREF + 1/2 steady HW + (gust − steady), min +5, max +15 or placard −5 (VREF from QRH by gross weight, cap auto); steady tailwind: +5",
     mShear: "Wind shear auto: 1500 ft HW − surface HW; lost HW +1 N1/10 kt, lost tailwind −1 N1/5 kt",
-    mGlide: "Glide path 3.2°–3.3°: −1 N1, 3.5°: −2 N1; 2.7°–2.8°: +1 N1, 2.5°: +2 N1 (shallow side extrapolated)",
+    mGlide: "Glide path 3.2° ~ 3.3°: −1 N1, 3.5°: −2 N1; 2.7° ~ 2.8°: +1 N1, 2.5°: +2 N1 (shallow side extrapolated)",
     mRnp: "RNP APCH temperature: −1 N1 per 10°C, reversed",
     mAntiIce: "Anti-ice or moderate–heavy rain/snow: +1 N1 (not stacked)",
     mPlainHot: "High-temp plain correction: −1 N1 (not for high elevation)",
@@ -1258,8 +1258,8 @@ const I18N = {
     offlineNote: "<strong>Offline:</strong> Single file, no external resources.",
     elevMethodNG: "Airport elevation, per 1000 ft: +1 N1",
     elevMethodMAX: "Airport elevation, per 2000 ft: +1 N1",
-    weightDescLb: 'CDU style ×1000, e.g. 130 = 130000 lb; range 88–176 <span id="weightTonDisplay" style="color:var(--ice)"></span>',
-    weightDescT: 'Enter tonnes directly; range 40–80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>',
+    weightDescLb: 'CDU style ×1000, e.g. 130 = 130000 lb; range 88 ~ 176 <span id="weightTonDisplay" style="color:var(--ice)"></span>',
+    weightDescT: 'Enter tonnes directly; range 40 ~ 80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>',
     phExample: "e.g. ", approx: "≈ ",
     emptyState: "Enter the landing weight to get the baseline N1.",
     resultLabel: "Corrected baseline N1 (at VREF+10)", headwindComp: "HW", crosswindComp: "XW",
@@ -1272,7 +1272,7 @@ const I18N = {
     alertWind: "Surface wind is strong; wind shear uncertainty is higher. Adjust for the actual wind field as needed.",
     alertShear: "Wind shear correction has reached ±5 N1. Use caution and keep cross-checking the aircraft state.",
     alertRange: "Result is outside the usual reference range. Please re-check the inputs.",
-    weightNoteRange: "Landing weight is outside the QRH table range (40–80 t); end value used.",
+    weightNoteRange: "Landing weight is outside the QRH table range (40 ~ 80 t); end value used.",
     themeDay: "☀︎ Day", themeNight: "☾ Night", reload: "↻ Reset", langBtn: "中文"
   }
 };
@@ -1511,7 +1511,7 @@ function setQnhUnit(unit) {
   document.getElementById("qnhInHg").classList.toggle("active", unit === "inHg");
   el.placeholder = t().phExample + (unit === "hPa" ? "1013" : "29.92");
   document.getElementById("qnhUnitLabel").textContent = unit;
-  document.getElementById("qnhDesc").textContent = unit === "hPa" ? "950–1050 hPa" : "28.05–31.01 inHg";
+  document.getElementById("qnhDesc").textContent = unit === "hPa" ? "950 ~ 1050 hPa" : "28.05 ~ 31.01 inHg";
   savePrefs();
   moveThumbs();
   render();
@@ -1584,7 +1584,7 @@ document.querySelectorAll(".bool-toggle").forEach(tg => {
     b.addEventListener("click", () => { setBool(tg.id, b.dataset.val === "true"); moveThumbs(); render(); });
   });
 });
-// 下滑角 0.1 步进：点 −/+ 在 2.5–4.0 内增减，框里填的不是数字时从 3.0 起步。
+// 下滑角 0.1 步进：点 −/+ 在 2.5 ~ 4.0 内增减，框里填的不是数字时从 3.0 起步。
 function stepGlide(delta) {
   const el = document.getElementById("glide");
   let v = parseFloat(el.value);
