@@ -286,13 +286,17 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
   white-space: nowrap;
 }
 .unit-toggle.wide {
+  display: flex;
   width: 100%;
   height: 38px;
+  box-sizing: border-box;
 }
 .unit-toggle.wide .unit-btn {
   flex: 1;
-  padding: 0 8px;
-  font-size: 14px;
+  min-width: 0;
+  padding: 0 1px;
+  font-size: 12.5px;
+  letter-spacing: -0.2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -611,7 +615,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.15</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.16</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -881,7 +885,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.15</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.16</footer>
 </div>
 
 <script>
