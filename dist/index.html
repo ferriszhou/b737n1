@@ -1026,13 +1026,14 @@ window.computeN1 = function(inp) {
   const plainHotCorr = inp.plainHot ? -1 : 0;
 
   let glideCorr = 0;
-  if (glide >= 3.45 && glide <= 3.55) {
+  // 分档连续：≥3.45° 减 2，3.15°–3.45° 减 1，≤2.55° 加 2，2.55°–2.85° 加 1（浅侧为对称外推）
+  if (glide >= 3.45) {
     glideCorr = -2;
-  } else if (glide >= 3.15 && glide <= 3.35) {
+  } else if (glide >= 3.15) {
     glideCorr = -1;
-  } else if (glide >= 2.45 && glide <= 2.55) {
-    glideCorr = 2; // 浅下滑角按陡下滑角对称外推（资料只有陡的一侧）
-  } else if (glide >= 2.65 && glide <= 2.85) {
+  } else if (glide <= 2.55) {
+    glideCorr = 2;
+  } else if (glide <= 2.85) {
     glideCorr = 1;
   }
 
