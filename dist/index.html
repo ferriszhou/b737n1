@@ -823,7 +823,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
             <button type="button" id="glidePlus" aria-label="+0.1">+</button>
           </span>
         </div>
-        <div class="input-desc dash-hide-land" data-i18n="glideDesc">2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2</div>
+        <div class="input-desc dash-hide-land" data-i18n="glideDesc">2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2；2.7°–2.8° 加 1，2.5° 加 2</div>
       </div>
       <div class="input-group bool-group">
         <div class="input-row">
@@ -899,7 +899,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         <li data-i18n="mGroundWind">地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1</li>
         <li data-i18n="mGust">风修正值（着陆速度修正）：自动油门目标速度 VREF+5；人工油门 VREF + 1/2 稳定的顶风分量 +（阵风值 − 稳定风值），最小 VREF+5，最大 VREF+15 或着陆襟翼标牌速度 −5，取低者（页面已按全重查 QRH VREF 表并自动卡上限）；稳定顺风或顺向阵风无需修正，目标速度 VREF+5。非正常检查单设置着陆速度时参照此法</li>
         <li data-i18n="mShear">风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0</li>
-        <li data-i18n="mGlide">3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1</li>
+        <li data-i18n="mGlide">下滑角 3.2°–3.3°：−1 N1，3.5°：−2 N1；2.7°–2.8°：+1 N1，2.5°：+2 N1（浅下滑角为对称外推）</li>
         <li data-i18n="mRnp">RNP APCH 温度每 10℃反向：−1 N1</li>
         <li data-i18n="mAntiIce">防冰或中到大雨/雪：+1 N1（不重复叠加）</li>
         <li data-i18n="mPlainHot">平原高温修正：−1 N1（高原不选）</li>
@@ -1030,6 +1030,10 @@ window.computeN1 = function(inp) {
     glideCorr = -2;
   } else if (glide >= 3.15 && glide <= 3.35) {
     glideCorr = -1;
+  } else if (glide >= 2.45 && glide <= 2.55) {
+    glideCorr = 2; // 浅下滑角按陡下滑角对称外推（资料只有陡的一侧）
+  } else if (glide >= 2.65 && glide <= 2.85) {
+    glideCorr = 1;
   }
 
   const antiIceRainSnowCorr = (inp.antiIce || inp.rainSnow) ? 1 : 0;
@@ -1125,7 +1129,7 @@ const I18N = {
     lblWindAngle: "地面风夹角", lblWindSpd: "风速", lblWindGust: "阵风", windGustDesc: "无阵风填 0",
     lblWindAngle1500: "1500 ft 风夹角", lblWindSpd1500: "1500 ft 风速",
     windAngleDesc: "0° = 正顶风，90° = 正侧风，180° = 正顺风；0–180",
-    lblGlide: "下滑角", glideDesc: "2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2",
+    lblGlide: "下滑角", glideDesc: "2.5–4.0；3.2°–3.3° 减 1，3.5° 减 2；2.7°–2.8° 加 1，2.5° 加 2",
     lblAntiIce: "发动机防冰", antiIceDesc: "开启增加 1 N1",
     lblRain: "中到大雨 / 雪", rainDesc: "与防冰不重复叠加",
     rnpDesc: "温度相对 15℃每 10℃反向修正 1 N1",
@@ -1139,7 +1143,7 @@ const I18N = {
     mGroundWind: "地面风按跑道航向计算顶/顺风分量，每 10 kt：±1 N1",
     mGust: "风修正值（着陆速度修正）：自动油门目标速度 VREF+5；人工油门 VREF + 1/2 稳定的顶风分量 +（阵风值 − 稳定风值），最小 VREF+5，最大 VREF+15 或着陆襟翼标牌速度 −5，取低者（页面已按全重查 QRH VREF 表并自动卡上限）；稳定顺风或顺向阵风无需修正，目标速度 VREF+5。非正常检查单设置着陆速度时参照此法",
     mShear: "风切变量由页面自动算出（填 1500 ft 风和地面风即可）：1500 ft 顶风分量 − 地面顶风分量，失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1；地面顶风正常 5–15 节时切变小，修正接近 0",
-    mGlide: "3.2°–3.3° 下滑角：−1 N1；3.5°：−2 N1",
+    mGlide: "下滑角 3.2°–3.3°：−1 N1，3.5°：−2 N1；2.7°–2.8°：+1 N1，2.5°：+2 N1（浅下滑角为对称外推）",
     mRnp: "RNP APCH 温度每 10℃反向：−1 N1",
     mAntiIce: "防冰或中到大雨/雪：+1 N1（不重复叠加）",
     mPlainHot: "平原高温修正：−1 N1（高原不选）",
@@ -1192,7 +1196,7 @@ const I18N = {
     mGroundWind: "Surface wind head/tailwind component: ±1 N1 per 10 kt",
     mGust: "Wind additive (landing speed correction): A/T target speed VREF+5; manual thrust VREF + 1/2 steady headwind component + (gust − steady wind), minimum VREF+5, maximum VREF+15 or landing-flap placard speed −5, whichever is lower (VREF interpolated from the QRH table by gross weight, cap applied automatically); no correction for steady tailwind or tailwind gust, target speed VREF+5. Apply the same method for non-normal checklist landing speeds",
     mShear: "Wind shear is computed automatically (just enter the 1500 ft wind and surface wind): 1500 ft headwind component − surface headwind component; +1 N1 per 10 kt of lost headwind, −1 N1 per 5 kt of lost tailwind. With a normal 5–15 kt surface headwind the shear is small and the correction is near 0",
-    mGlide: "Glide path 3.2°–3.3°: −1 N1; 3.5°: −2 N1",
+    mGlide: "Glide path 3.2°–3.3°: −1 N1, 3.5°: −2 N1; 2.7°–2.8°: +1 N1, 2.5°: +2 N1 (shallow side extrapolated)",
     mRnp: "RNP APCH temperature: −1 N1 per 10°C, reversed",
     mAntiIce: "Anti-ice or moderate–heavy rain/snow: +1 N1 (not stacked)",
     mPlainHot: "High-temp plain correction: −1 N1 (not for high elevation)",
