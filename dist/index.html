@@ -704,7 +704,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
 
     <div class="cond-block" id="blkAtmo">
     <div class="subsection" data-i18n="blkAtmo">机场与大气</div>
-    <div class="preset-wrap"><div class="preset-row" id="presetRow"><button type="button" class="preset-chip" data-elev="0" title="海平面">0</button><button type="button" class="preset-chip" data-elev="1365" title="重庆">CKG</button><button type="button" class="preset-chip" data-elev="1572" title="西安">XIY</button><button type="button" class="preset-chip" data-elev="2585" title="太原">TYN</button><button type="button" class="preset-chip" data-elev="2126" title="乌鲁木齐">URC</button><button type="button" class="preset-chip" data-elev="3736" title="贵阳">KWE</button><button type="button" class="preset-chip" data-elev="6388" title="兰州">LHW</button><button type="button" class="preset-chip" data-elev="6903" title="昆明">KMG</button><button type="button" class="preset-chip" data-elev="3566" title="银川">INC</button><button type="button" class="preset-chip" data-elev="3556" title="呼和浩特">HET</button><button type="button" class="preset-chip" data-elev="3321" title="包头">BAV</button><button type="button" class="preset-chip" data-elev="7119" title="西宁">XNN</button></div><div class="preset-fade left" id="presetFadeL" style="display:none">‹</div><div class="preset-fade" id="presetFade">›</div></div>
+    <div class="preset-wrap"><div class="preset-row" id="presetRow"><button type="button" class="preset-chip" data-elev="100" title="平原机场">100</button><button type="button" class="preset-chip" data-elev="1365" title="重庆">CKG</button><button type="button" class="preset-chip" data-elev="1572" title="西安">XIY</button><button type="button" class="preset-chip" data-elev="2585" title="太原">TYN</button><button type="button" class="preset-chip" data-elev="2126" title="乌鲁木齐">URC</button><button type="button" class="preset-chip" data-elev="3736" title="贵阳">KWE</button><button type="button" class="preset-chip" data-elev="6388" title="兰州">LHW</button><button type="button" class="preset-chip" data-elev="6903" title="昆明">KMG</button><button type="button" class="preset-chip" data-elev="3566" title="银川">INC</button><button type="button" class="preset-chip" data-elev="3556" title="呼和浩特">HET</button><button type="button" class="preset-chip" data-elev="3321" title="包头">BAV</button><button type="button" class="preset-chip" data-elev="7119" title="西宁">XNN</button></div><div class="preset-fade left" id="presetFadeL" style="display:none">‹</div><div class="preset-fade" id="presetFade">›</div></div>
     <div class="input-grid">
       <div class="input-group">
         <div class="input-row">
@@ -713,7 +713,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-label" data-i18n="lblElev">标高</span>
             </div>
             <div class="input-wrap pad-sm">
-              <input type="text" inputmode="decimal" autocomplete="off" id="elevFt" class="input-field" placeholder="" value="0">
+              <input type="text" inputmode="decimal" autocomplete="off" id="elevFt" class="input-field" placeholder="" value="100">
               <span class="input-unit">ft</span>
             </div>
             <div class="input-desc" data-i18n="elevDesc">允许负标高；推荐不高于 10000 ft</div>
@@ -1473,7 +1473,7 @@ function resetAll() {
   document.getElementById("flap").value = prefs.flap || "30";
   setWeightUnit(prefs.weightUnit || "lb");
   document.getElementById("weightLb").value = weightUnit === "lb" ? "130" : "59.0";
-  document.getElementById("elevFt").value = "0";
+  document.getElementById("elevFt").value = "100";
   document.getElementById("tempC").value = "15";
   setQnhUnit(prefs.qnhUnit || "hPa");
   document.getElementById("qnh").value = qnhUnit === "hPa" ? "1013" : "29.91";
@@ -1563,7 +1563,7 @@ document.getElementById("glidePlus").addEventListener("click", () => stepGlide(0
 // 用 setTimeout 稍等一下再全选，避开 iOS 键盘弹出的那一帧；已失焦就不选，免得把焦点抢回来。
 // 默认 0 的框删空后，失焦（点别处/收键盘）自动变回 0；还在框内编辑时保持空着。
 const blurDefaults = {
-  elevFt: () => "0", windAngle: () => "0", windSpd: () => "0", windGust: () => "0",
+  elevFt: () => "100", windAngle: () => "0", windSpd: () => "0", windGust: () => "0",
   windAngle1500: () => "0", windSpd1500: () => "0",
   tempC: () => "15", glide: () => "3",
   qnh: () => qnhUnit === "hPa" ? "1013" : "29.91",
