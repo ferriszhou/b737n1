@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#07141e"/>
+  <path d="M512 150 L212 560 L812 560 Z" fill="none" stroke="#d8ff4f" stroke-width="34" stroke-linejoin="round"/>
+  <text x="512" y="900" font-family="Helvetica, Arial, sans-serif" font-size="300" font-weight="bold" fill="#f2f0e8" text-anchor="middle">N1</text>
+</svg>

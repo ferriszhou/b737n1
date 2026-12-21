@@ -1,0 +1,31 @@
+{
+  "name": "B737 基准 N1 计算器",
+  "short_name": "B737 N1",
+  "description": "B737 final-approach baseline N1 calculator (QRH sea-level table with corrections). Works offline.",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07141e",
+  "theme_color": "#07141e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
