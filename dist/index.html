@@ -822,20 +822,20 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
             <div class="input-label-row">
               <span class="input-label" data-i18n="lblAntiIce">发动机防冰</span>
             </div>
-            <select id="antiIce" class="input-field">
-              <option value="false" selected data-i18n="optNo">否</option>
-              <option value="true" data-i18n="optYes">是</option>
-            </select>
+            <span class="unit-toggle wide bool-toggle" id="antiIce">
+              <button type="button" class="unit-btn active" data-val="false" data-i18n="optNo">否</button>
+              <button type="button" class="unit-btn" data-val="true" data-i18n="optYes">是</button>
+            </span>
             <div class="input-desc" data-i18n="antiIceDesc">开启增加 1 N1</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
               <span class="input-label" data-i18n="lblRain">中到大雨 / 雪</span>
             </div>
-            <select id="rainSnow" class="input-field">
-              <option value="false" selected data-i18n="optNo">否</option>
-              <option value="true" data-i18n="optYes">是</option>
-            </select>
+            <span class="unit-toggle wide bool-toggle" id="rainSnow">
+              <button type="button" class="unit-btn active" data-val="false" data-i18n="optNo">否</button>
+              <button type="button" class="unit-btn" data-val="true" data-i18n="optYes">是</button>
+            </span>
             <div class="input-desc" data-i18n="rainDesc">与防冰不重复叠加</div>
           </div>
         </div>
@@ -846,20 +846,20 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
             <div class="input-label-row">
               <span class="input-label">RNP APCH</span>
             </div>
-            <select id="rnp" class="input-field">
-              <option value="false" selected data-i18n="optNo">否</option>
-              <option value="true" data-i18n="optYes">是</option>
-            </select>
+            <span class="unit-toggle wide bool-toggle" id="rnp">
+              <button type="button" class="unit-btn active" data-val="false" data-i18n="optNo">否</button>
+              <button type="button" class="unit-btn" data-val="true" data-i18n="optYes">是</button>
+            </span>
             <div class="input-desc" data-i18n="rnpDesc">温度相对 15℃每 10℃反向修正 1 N1</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
               <span class="input-label" data-i18n="lblPlainHot">平原高温修正</span>
             </div>
-            <select id="plainHot" class="input-field">
-              <option value="false" selected data-i18n="optNo">否</option>
-              <option value="true" data-i18n="optYes">是</option>
-            </select>
+            <span class="unit-toggle wide bool-toggle" id="plainHot">
+              <button type="button" class="unit-btn active" data-val="false" data-i18n="optNo">否</button>
+              <button type="button" class="unit-btn" data-val="true" data-i18n="optYes">是</button>
+            </span>
             <div class="input-desc" data-i18n="plainHotDesc">夏秋季高温平原机场减 1 N1；高原不选</div>
           </div>
         </div>
@@ -1080,6 +1080,12 @@ function formatSigned(num) {
 let weightUnit = "lb";
 let qnhUnit = "hPa";
 let modelSel = "NG";
+const boolState = { antiIce: false, rainSnow: false, rnp: false, plainHot: false };
+function setBool(id, val) {
+  boolState[id] = val;
+  document.querySelectorAll("#" + id + " .unit-btn").forEach(b =>
+    b.classList.toggle("active", (b.dataset.val === "true") === val));
+}
 
 // 记住偏好：机型/襟翼/重量单位/修压单位存本地，下次打开恢复；风温等每班变的数值不记。
 const PREF_KEY = "b737-n1-prefs";
@@ -1190,7 +1196,7 @@ const I18N = {
     weightDescT: 'Enter tonnes directly; range 40–80 t <span id="weightTonDisplay" style="color:var(--ice)"></span>',
     phExample: "e.g. ", approx: "≈ ",
     emptyState: "Enter the landing weight to get the baseline N1.",
-    resultLabel: "Corrected baseline N1 (at VREF+10)", headwindComp: "Headwind component", crosswindComp: "Crosswind component",
+    resultLabel: "Corrected baseline N1 (at VREF+10)", headwindComp: "Headwind", crosswindComp: "Crosswind",
     windAdditive: "Target speed",
     dBase: "QRH sea-level baseline", dElev: "Elevation correction", dTemp: "Temperature correction", dQnh: "QNH correction",
     dGroundWind: "Surface wind correction", dPlainHot: "High-temp plain correction", dGlide: "Glide path correction", dShear: "Wind shear correction",
@@ -1310,10 +1316,10 @@ function render() {
     if (bad) invalidFields.push(fieldNames[currentLang][id] || id);
   }
 
-  const rnp = document.getElementById("rnp").value === "true";
-  const antiIce = document.getElementById("antiIce").value === "true";
-  const rainSnow = document.getElementById("rainSnow").value === "true";
-  const plainHot = document.getElementById("plainHot").value === "true";
+  const rnp = boolState.rnp;
+  const antiIce = boolState.antiIce;
+  const rainSnow = boolState.rainSnow;
+  const plainHot = boolState.plainHot;
 
   const wtDisp = document.getElementById("weightTonDisplay");
   if (weightLb !== null && !isNaN(weightLb)) {
@@ -1467,10 +1473,8 @@ function resetAll() {
   document.getElementById("windAngle1500").value = "0";
   document.getElementById("windSpd1500").value = "0";
   document.getElementById("glide").value = "3";
-  document.getElementById("antiIce").value = "false";
-  document.getElementById("rainSnow").value = "false";
-  document.getElementById("rnp").value = "false";
-  document.getElementById("plainHot").value = "false";
+  setBool("antiIce", false); setBool("rainSnow", false);
+  setBool("rnp", false); setBool("plainHot", false);
   render();
 }
 document.getElementById("reloadBtn").addEventListener("click", resetAll);
@@ -1498,6 +1502,12 @@ document.querySelectorAll("input, select").forEach(el => {
   el.addEventListener("change", render);
 });
 document.getElementById("flap").addEventListener("change", savePrefs);
+// 是否开关：点一下直接选，不用先开下拉再选。
+document.querySelectorAll(".bool-toggle").forEach(tg => {
+  tg.querySelectorAll(".unit-btn").forEach(b => {
+    b.addEventListener("click", () => { setBool(tg.id, b.dataset.val === "true"); moveThumbs(); render(); });
+  });
+});
 // 下滑角 0.1 步进：点 −/+ 在 2.5–4.0 内增减，框里填的不是数字时从 3.0 起步。
 function stepGlide(delta) {
   const el = document.getElementById("glide");
