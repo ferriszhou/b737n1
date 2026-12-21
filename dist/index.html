@@ -621,7 +621,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.19</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.20</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -891,7 +891,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.19</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.20</footer>
 </div>
 
 <script>
@@ -1071,6 +1071,20 @@ let weightUnit = "lb";
 let qnhUnit = "hPa";
 let modelSel = "NG";
 
+// 记住偏好：机型/襟翼/重量单位/修压单位存本地，下次打开恢复；风温等每班变的数值不记。
+const PREF_KEY = "b737-n1-prefs";
+function savePrefs() {
+  try {
+    localStorage.setItem(PREF_KEY, JSON.stringify({
+      model: modelSel, flap: document.getElementById("flap").value,
+      weightUnit: weightUnit, qnhUnit: qnhUnit
+    }));
+  } catch (e) {}
+}
+function loadPrefs() {
+  try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch (e) { return {}; }
+}
+
 // 中英文切换：跟日间/夜间一样记在本地；第一次打开按浏览器语言，中文浏览器默认中文，其余默认英文。
 const I18N = {
   zh: {
@@ -1226,6 +1240,7 @@ function setModel(m) {
   document.getElementById("modelNG").classList.toggle("active", m === "NG");
   document.getElementById("modelSFP").classList.toggle("active", m === "SFP");
   document.getElementById("modelMAX").classList.toggle("active", m === "MAX");
+  savePrefs();
   moveThumbs();
   render();
 }
@@ -1380,6 +1395,7 @@ function setWeightUnit(unit) {
   el.placeholder = t().phExample + (unit === "lb" ? "130" : "59.4");
   document.getElementById("weightUnitLabel").textContent = unit === "lb" ? "klb" : "t";
   document.getElementById("weightDesc").innerHTML = unit === "lb" ? t().weightDescLb : t().weightDescT;
+  savePrefs();
   moveThumbs();
   render();
 }
@@ -1404,6 +1420,7 @@ function setQnhUnit(unit) {
   el.placeholder = t().phExample + (unit === "hPa" ? "1013" : "29.92");
   document.getElementById("qnhUnitLabel").textContent = unit;
   document.getElementById("qnhDesc").textContent = unit === "hPa" ? "950–1050" : "28.05–31.01";
+  savePrefs();
   moveThumbs();
   render();
 }
@@ -1425,14 +1442,15 @@ document.getElementById("themeToggle").addEventListener("click", () => {
 // 重载页面：所有输入回到默认值，等于重新打开一次。直接在页面里复位，不走浏览器重载——
 // 在应用内打开文件时浏览器重载会变空白，复位一样回到默认值，还更稳；日间/夜间选择是显示偏好，不动它。
 function resetAll() {
-  setModel("NG");
-  document.getElementById("flap").value = "30";
-  setWeightUnit("lb");
-  document.getElementById("weightLb").value = "130";
+  const prefs = loadPrefs();
+  setModel(prefs.model || "NG");
+  document.getElementById("flap").value = prefs.flap || "30";
+  setWeightUnit(prefs.weightUnit || "lb");
+  document.getElementById("weightLb").value = weightUnit === "lb" ? "130" : "59.0";
   document.getElementById("elevFt").value = "0";
   document.getElementById("tempC").value = "15";
-  setQnhUnit("hPa");
-  document.getElementById("qnh").value = "1013";
+  setQnhUnit(prefs.qnhUnit || "hPa");
+  document.getElementById("qnh").value = qnhUnit === "hPa" ? "1013" : "29.91";
   document.getElementById("windAngle").value = "0";
   document.getElementById("windSpd").value = "0";
   document.getElementById("windGust").value = "0";
@@ -1456,12 +1474,20 @@ document.getElementById("langToggle").addEventListener("click", () => {
   try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
   applyTheme(saved === "light" ? "light" : "dark");
 })();
+(function initPrefs() {
+  const prefs = loadPrefs();
+  if (prefs.flap) document.getElementById("flap").value = prefs.flap;
+  if (prefs.model && prefs.model !== modelSel) setModel(prefs.model);
+  if (prefs.weightUnit && prefs.weightUnit !== weightUnit) setWeightUnit(prefs.weightUnit);
+  if (prefs.qnhUnit && prefs.qnhUnit !== qnhUnit) setQnhUnit(prefs.qnhUnit);
+})();
 applyLang();
 
 document.querySelectorAll("input, select").forEach(el => {
   el.addEventListener("input", render);
   el.addEventListener("change", render);
 });
+document.getElementById("flap").addEventListener("change", savePrefs);
 
 // 点数字框时默认全选框内数字，直接输新数字即可，不用先删旧的。
 // 用 setTimeout 稍等一下再全选，避开 iOS 键盘弹出的那一帧；已失焦就不选，免得把焦点抢回来。
