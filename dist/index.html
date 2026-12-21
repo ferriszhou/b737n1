@@ -1529,7 +1529,23 @@ function stepGlide(delta) {
 }
 const presetRow = document.getElementById("presetRow");
 presetRow.querySelectorAll(".preset-chip").forEach(chip => {
-  chip.addEventListener("click", () => { document.getElementById("elevFt").value = chip.dataset.elev; render(); });
+  // 横向滑动行里 iOS 容易把轻点判成滑动、吃掉 click，要点两次。用 pointerup 自己判：
+  // 按下到抬起移动小于 12px 就算点选，紧跟的 click 忽略防重复。
+  let downX = null, downY = null, handledAt = 0;
+  chip.addEventListener("pointerdown", (e) => { downX = e.clientX; downY = e.clientY; });
+  chip.addEventListener("pointerup", (e) => {
+    if (downX !== null && Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
+      handledAt = Date.now();
+      document.getElementById("elevFt").value = chip.dataset.elev;
+      render();
+    }
+    downX = downY = null;
+  });
+  chip.addEventListener("click", () => {
+    if (Date.now() - handledAt < 600) return;
+    document.getElementById("elevFt").value = chip.dataset.elev;
+    render();
+  });
 });
 function syncPresetChips() {
   const v = document.getElementById("elevFt").value.trim();
