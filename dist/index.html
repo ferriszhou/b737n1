@@ -337,6 +337,7 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
   display: flex; align-items: center; justify-content: center; padding: 8px 0;
 }
 .glide-stepper button:active { background: var(--acid); color: #06111a; }
+.glide-stepper .glide-val:active { background: var(--ink); color: var(--paper); }
 .glide-val {
   flex: 1; text-align: center; background: var(--ink); border: 1px solid var(--line);
   border-radius: 10px; color: var(--paper); font-size: 16px; padding: 9px 10px; line-height: 1.15;
@@ -826,7 +827,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
         </div>
         <div class="glide-stepper">
           <button type="button" id="glideMinus" aria-label="−0.1">−</button>
-          <div class="glide-val" id="glideVal">3.0°</div>
+          <button type="button" class="glide-val" id="glideVal" title="回到 3.0°">3.0°</button>
           <button type="button" id="glidePlus" aria-label="+0.1">+</button>
           <input type="hidden" id="glide" value="3">
         </div>
@@ -1570,6 +1571,11 @@ function syncPresetChips() {
 presetRow.addEventListener("scroll", syncPresetChips);
 window.__presetReady = true; syncPresetChips();
 document.getElementById("glideMinus").addEventListener("click", () => stepGlide(-0.1));
+document.getElementById("glideVal").addEventListener("click", () => {
+  document.getElementById("glide").value = "3";
+  document.getElementById("glideVal").textContent = "3.0°";
+  render();
+});
 document.getElementById("glidePlus").addEventListener("click", () => stepGlide(0.1));
 
 // 点数字框时默认全选框内数字，直接输新数字即可，不用先删旧的。
