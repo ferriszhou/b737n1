@@ -1835,7 +1835,8 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       var allowNeg = el.id === "tempC" || el.id === "elevFt";
       var v = el.value;
       var neg = allowNeg && v.trim().startsWith("-");
-      var body = el.id === "tempC" ? v.replace(/[^0-9]/g, "") : v.replace(/[^0-9.]/g, "");
+      var intOnly = ["tempC","windAngle","windSpd","windGust","windAngle1500","windSpd1500"].includes(el.id);
+      var body = intOnly ? v.replace(/[^0-9]/g, "") : v.replace(/[^0-9.]/g, "");
       var parts = body.split(".");
       if (parts.length > 2) body = parts[0] + "." + parts.slice(1).join("");
       var cleaned = (neg ? "-" : "") + body;
