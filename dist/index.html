@@ -755,10 +755,10 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-label" data-i18n="lblElev">标高</span>
             </div>
             <div class="input-wrap pad-sm">
-              <input type="text" inputmode="decimal" autocomplete="off" id="elevFt" class="input-field" placeholder="" value="100">
+              <input type="text" inputmode="numeric" autocomplete="off" id="elevFt" class="input-field" placeholder="" value="100">
               <span class="input-unit">ft</span>
             </div>
-            <div class="input-desc" data-i18n="elevDesc">允许负标高；推荐不高于 10000 ft</div>
+            <div class="input-desc" data-i18n="elevDesc">推荐不高于 10000 ft</div>
           </div>
           <div class="input-half narrow">
             <div class="input-label-row">
@@ -1174,7 +1174,7 @@ const I18N = {
     heroDesc: "输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。",
     secCond: "条件", blkAircraft: "飞机", blkAtmo: "机场与大气", blkWind: "风", blkApproach: "进近",
     lblModel: "机型", lblFlap: "着陆襟翼", lblWeight: "落地重量",
-    lblElev: "标高", elevDesc: "允许负标高；推荐不高于 10000 ft",
+    lblElev: "标高", elevDesc: "推荐不高于 10000 ft",
     lblTemp: "温度", lblQnh: "修压",
     lblWindAngle: "地面风夹角", lblWindSpd: "风速", lblWindGust: "阵风", windGustDesc: "无阵风填 0",
     lblWindAngle1500: "1500 ft 风夹角", lblWindSpd1500: "1500 ft 风速",
@@ -1230,7 +1230,7 @@ const I18N = {
     heroDesc: "Enter the landing conditions. The QRH sea-level final-approach baseline N1 table is interpolated by weight, then each correction is applied to give a usable baseline N1.",
     secCond: "Conditions", blkAircraft: "Aircraft", blkAtmo: "Airport & atmosphere", blkWind: "Wind", blkApproach: "Approach",
     lblModel: "Model", lblFlap: "Flap", lblWeight: "Landing weight",
-    lblElev: "Elev", elevDesc: "Negative allowed; recommended ≤ 10000 ft",
+    lblElev: "Elev", elevDesc: "Recommended ≤ 10000 ft",
     lblTemp: "Temp", lblQnh: "QNH",
     lblWindAngle: "Sfc angle", lblWindSpd: "Speed", lblWindGust: "Gust", windGustDesc: "0 if no gust",
     lblWindAngle1500: "1500 ft wind angle", lblWindSpd1500: "1500 ft wind speed",
@@ -1832,10 +1832,10 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   // 所有输入框过滤非法字符：只留数字、一个小数点，温度/标高可带开头负号。
   document.querySelectorAll(".input-field").forEach(function (el) {
     el.addEventListener("input", function () {
-      var allowNeg = el.id === "tempC" || el.id === "elevFt";
+      var allowNeg = el.id === "tempC";
       var v = el.value;
       var neg = allowNeg && v.trim().startsWith("-");
-      var intOnly = ["tempC","windAngle","windSpd","windGust","windAngle1500","windSpd1500"].includes(el.id);
+      var intOnly = ["tempC","elevFt","windAngle","windSpd","windGust","windAngle1500","windSpd1500"].includes(el.id);
       var body = intOnly ? v.replace(/[^0-9]/g, "") : v.replace(/[^0-9.]/g, "");
       var parts = body.split(".");
       if (parts.length > 2) body = parts[0] + "." + parts.slice(1).join("");
