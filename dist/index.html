@@ -817,7 +817,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="numeric" autocomplete="off" id="windSpd" class="input-field" placeholder="" value="0">
               <span class="input-unit">kt</span>
             </div>
-            <div class="input-desc">0–100 kt</div>
+            <div class="input-desc">0–50 kt</div>
           </div>
           <div class="input-half">
             <div class="input-label-row">
@@ -1373,7 +1373,7 @@ function render() {
     weightLb: weightUnit === "lb" ? [88, 176] : [40, 80],
     elevFt: [0, 10000], tempC: [-40, 50],
     qnh: qnhUnit === "hPa" ? [950, 1050] : [28.05, 31.01],
-    windAngle: [0, 180], windSpd: [0, 100], windGust: [0, 100],
+    windAngle: [0, 180], windSpd: [0, 50], windGust: [0, 50],
     windAngle1500: [0, 180], windSpd1500: [0, 100], glide: [2.5, 4.0]
   };
   const fieldNames = {
