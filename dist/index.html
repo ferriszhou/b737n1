@@ -675,11 +675,8 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   </header>
 
   <div class="install-banner" id="installBanner">
-    <span class="txt" data-i18n="installTip">添加到主屏幕：全屏打开，离线也能用。</span>
+    <span class="txt"><span data-i18n="installTip">添加到主屏幕：全屏打开，离线也能用。点这里看步骤</span><span id="installSteps" data-i18n="installSteps" style="display:none;margin-top:6px">iPhone/iPad：点 Safari 分享按钮 → 添加到主屏幕。安卓：点浏览器菜单 → 安装应用 / 添加到主屏幕。</span></span>
     <button type="button" id="installClose" aria-label="Close">×</button>
-  </div>
-  <div class="install-banner" id="installSteps" style="margin-top:-6px">
-    <span class="txt" data-i18n="installSteps">iPhone/iPad：点 Safari 分享按钮 → 添加到主屏幕。安卓：点浏览器菜单 → 安装应用 / 添加到主屏幕。</span>
   </div>
   <section class="hero">
     <h1 data-i18n="heroTitle">最终进近基准 N1</h1>
@@ -1748,17 +1745,17 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     document.getElementById("installBanner").addEventListener("click", function (e) {
       if (e.target.id === "installClose") return;
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; return; }
-      document.getElementById("installSteps").classList.toggle("show");
+      var st=document.getElementById("installSteps"); st.style.display = st.style.display === "none" ? "block" : "none";
     });
     document.getElementById("installRestore").addEventListener("click", function (e) {
       e.preventDefault();
       try { localStorage.removeItem("b737-n1-install-dismissed"); } catch (err) {}
       document.getElementById("installBanner").classList.add("show");
-      document.getElementById("installSteps").classList.add("show");
+      document.getElementById("installSteps").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     document.getElementById("installClose").addEventListener("click", function () {
-      document.getElementById("installSteps").classList.remove("show");
+      document.getElementById("installSteps").style.display = "none";
       document.getElementById("installBanner").classList.remove("show");
       try { localStorage.setItem("b737-n1-install-dismissed", "1"); } catch (e) {}
     });
