@@ -1465,6 +1465,14 @@ document.querySelectorAll("input, select").forEach(el => {
 
 // 点数字框时默认全选框内数字，直接输新数字即可，不用先删旧的。
 // 用 setTimeout 稍等一下再全选，避开 iOS 键盘弹出的那一帧；已失焦就不选，免得把焦点抢回来。
+// 默认 0 的框删空后，失焦（点别处/收键盘）自动变回 0；还在框内编辑时保持空着。
+["elevFt", "windAngle", "windSpd", "windGust", "windAngle1500", "windSpd1500"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener("blur", () => {
+    if (el.value.trim() === "") { el.value = "0"; render(); }
+  });
+});
+
 document.querySelectorAll("input.input-field").forEach(el => {
   el.addEventListener("focus", () => {
     setTimeout(() => {
