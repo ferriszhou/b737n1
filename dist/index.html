@@ -766,7 +766,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
             </div>
             <div class="input-wrap pad-sm">
               <button type="button" id="tempSign" class="sign-btn" aria-label="Toggle sign">±</button>
-              <input type="text" inputmode="decimal" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15" style="padding-left:38px;padding-right:30px">
+              <input type="text" inputmode="numeric" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15" style="padding-left:38px;padding-right:30px">
               <span class="input-unit" style="right:8px">°C</span>
             </div>
             <div class="input-desc dash-hide dash-hide-land">−40°C ~ 50°C</div>
@@ -1833,7 +1833,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       var allowNeg = el.id === "tempC" || el.id === "elevFt";
       var v = el.value;
       var neg = allowNeg && v.trim().startsWith("-");
-      var body = v.replace(/[^0-9.]/g, "");
+      var body = el.id === "tempC" ? v.replace(/[^0-9]/g, "") : v.replace(/[^0-9.]/g, "");
       var parts = body.split(".");
       if (parts.length > 2) body = parts[0] + "." + parts.slice(1).join("");
       var cleaned = (neg ? "-" : "") + body;
