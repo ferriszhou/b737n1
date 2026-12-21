@@ -1816,7 +1816,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       inp.value = v.startsWith("-") ? v.slice(1) : "-" + (v === "" ? "0" : v);
       sync(); render();
     });
-    inp.addEventListener("input", sync);
+    inp.addEventListener("input", function () {
+      var v = inp.value;
+      var neg = v.trim().startsWith("-");
+      var cleaned = (neg ? "-" : "") + v.replace(/-/g, "");
+      if (cleaned !== v) inp.value = cleaned;
+      sync();
+    });
     window.__syncTempSign = sync;
     sync();
   })();
