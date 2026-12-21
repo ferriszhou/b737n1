@@ -1,7 +1,7 @@
 // B737 Baseline N1 calculator offline cache.
 // After one online visit, refresh/reload works without network:
 // the page is served from cache and updated in the background when online.
-var CACHE = "b737n1-v1.21z15";
+var CACHE = "b737n1-v1.21z16";
 var CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {
