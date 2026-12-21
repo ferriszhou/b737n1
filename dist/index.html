@@ -942,7 +942,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.21</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.21 · <a href="#" id="installRestore" data-i18n="installRestore" style="color:var(--muted)">添加到主屏幕</a></footer>
 </div>
 
 <script>
@@ -1155,6 +1155,7 @@ const I18N = {
     brandTitle: "△ B737 基准 N1 计算器",
     eyebrow: "QRH 海平面基准 · 线性插值",
     installTip: "添加到主屏幕：全屏打开，离线也能用。点这里看步骤",
+    installRestore: "添加到主屏幕",
     installSteps: "iPhone/iPad：点 Safari 分享按钮 → 添加到主屏幕。安卓：点浏览器菜单 → 安装应用 / 添加到主屏幕。",
     heroTitle: "最终进近基准 N1",
     heroDesc: "输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。",
@@ -1210,6 +1211,7 @@ const I18N = {
     brandTitle: "△ B737 Baseline N1",
     eyebrow: "QRH sea-level baseline · Linear interpolation",
     installTip: "Add to Home Screen: full screen, works offline. Tap for steps",
+    installRestore: "Add to Home Screen",
     installSteps: "iPhone/iPad: Safari Share button → Add to Home Screen. Android: browser menu → Install app / Add to Home Screen.",
     heroTitle: "Final approach baseline N1",
     heroDesc: "Enter the landing conditions. The QRH sea-level final-approach baseline N1 table is interpolated by weight, then each correction is applied to give a usable baseline N1.",
@@ -1747,6 +1749,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       if (e.target.id === "installClose") return;
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; return; }
       document.getElementById("installSteps").classList.toggle("show");
+    });
+    document.getElementById("installRestore").addEventListener("click", function (e) {
+      e.preventDefault();
+      try { localStorage.removeItem("b737-n1-install-dismissed"); } catch (err) {}
+      document.getElementById("installBanner").classList.add("show");
+      document.getElementById("installSteps").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
     document.getElementById("installClose").addEventListener("click", function () {
       document.getElementById("installSteps").classList.remove("show");
