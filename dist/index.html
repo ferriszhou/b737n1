@@ -675,7 +675,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   </header>
 
   <div class="install-banner" id="installBanner">
-    <span class="txt"><span data-i18n="installTip">添加到主屏幕：全屏打开，离线也能用。点这里看步骤</span><span id="installSteps" data-i18n="installSteps" style="display:none;margin-top:6px">iPhone/iPad：点 Safari 分享按钮 → 添加到主屏幕。安卓：点浏览器菜单 → 安装应用 / 添加到主屏幕。</span></span>
+    <span class="txt"><span data-i18n="installTip">添加到主屏幕：全屏打开，离线也能用。点这里看步骤</span><span id="installSteps" style="display:none;margin-top:6px">iPhone/iPad：点 Safari 分享按钮 → 添加到主屏幕。安卓：点浏览器菜单 → 安装应用 / 添加到主屏幕。</span></span>
     <button type="button" id="installClose" aria-label="Close">×</button>
   </div>
   <section class="hero">
@@ -1281,6 +1281,7 @@ function applyLang() {
   document.getElementById("qnh").placeholder = d.phExample + (qnhUnit === "hPa" ? "1013" : "29.92");
   applyTheme(document.documentElement.classList.contains("light") ? "light" : "dark");
   moveThumbs();
+  if (window.__setInstallSteps) window.__setInstallSteps();
   render();
 }
 
@@ -1740,6 +1741,26 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     var dismissed = false;
     try { dismissed = localStorage.getItem("b737-n1-install-dismissed") === "1"; } catch (e) {}
     if (!standalone && !dismissed) document.getElementById("installBanner").classList.add("show");
+
+    window.__setInstallSteps = function () {
+      var ua = navigator.userAgent;
+      var zh = currentLang === "zh";
+      var ic = function (paths) {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin:0 2px">' + paths + '</svg>';
+      };
+      var share = ic('<path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>');
+      var menu = ic('<path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h16"/>');
+      var more = ic('<path d="M5 9l7 7 7-7"/>');
+      var add = ic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>');
+      var dots = ic('<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>');
+      var txt;
+      if (/CriOS/.test(ua)) txt = zh ? "点左下角分享按钮 " + share + " → 查看更多 " + more + " → " + add + " 添加到主屏幕。" : "Tap the share button at bottom left " + share + " → View More " + more + " → " + add + " Add to Home Screen.";
+      else if (/iPhone|iPad|iPod/.test(ua)) txt = zh ? "点地址栏左侧的菜单图标 " + menu + " → 共享 " + share + " → 查看更多 " + more + " → " + add + " 添加到主屏幕。" : "Tap the menu icon at the left of the address bar " + menu + " → Share " + share + " → View More " + more + " → " + add + " Add to Home Screen.";
+      else if (/Android/.test(ua)) txt = zh ? "点浏览器菜单 " + dots + " → " + add + " 安装应用 / 添加到主屏幕。" : "Browser menu " + dots + " → " + add + " Install app / Add to Home Screen.";
+      else txt = zh ? "点地址栏右侧的安装图标，或浏览器菜单 → " + add + " 安装应用。" : "Click the install icon in the address bar, or browser menu → " + add + " Install app.";
+      document.getElementById("installSteps").innerHTML = txt;
+    };
+    window.__setInstallSteps();
     var deferredPrompt = null;
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; });
     document.getElementById("installBanner").addEventListener("click", function (e) {
