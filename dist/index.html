@@ -974,7 +974,7 @@ window.computeN1 = function(inp) {
   const qnh = inp.qnh !== null ? inp.qnh : 1013.25;
   const windAngle = inp.windAngle !== null ? inp.windAngle : 0;
   const windSpd = inp.windSpd !== null ? inp.windSpd : 0;
-  const windAngle1500 = inp.windAngle1500 !== null ? inp.windAngle1500 : 0;
+  const windAngle1500 = inp.windAngle1500 !== null ? inp.windAngle1500 : windAngle; // 只填风速时夹角默认同地面
   const windSpd1500 = inp.windSpd1500 !== null ? inp.windSpd1500 : 0;
   const windGust = inp.windGust !== null ? inp.windGust : 0;
   const glide = inp.glide !== null ? inp.glide : 3.0;
@@ -1029,8 +1029,8 @@ window.computeN1 = function(inp) {
 
   // 风切变 = 1500 ft 顶风分量 − 地面顶风分量；失去顶风每 10 节 +1 N1，失去顺风每 5 节 −1 N1。
   const hw1500 = windSpd1500 * Math.cos(windAngle1500 * Math.PI / 180);
-  // 1500 ft 风没填（任一为空）时切变按 0，不修正，避免只填地面风算出假切变。
-  const shear = (inp.windAngle1500 === null || inp.windSpd1500 === null) ? 0 : hw1500 - headwind;
+  // 1500 ft 风速没填时切变按 0，不修正，避免只填地面风算出假切变。
+  const shear = inp.windSpd1500 === null ? 0 : hw1500 - headwind;
   const shearCorr = shear >= 0 ? shear / 10 : shear / 5;
   const plainHotCorr = inp.plainHot ? -1 : 0;
 
