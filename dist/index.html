@@ -763,10 +763,13 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
           <div class="input-half narrow">
             <div class="input-label-row">
               <span class="input-label" data-i18n="lblTemp">温度</span>
+              <span class="unit-toggle small">
+                <button type="button" id="tempNeg" class="unit-btn">−</button>
+                <button type="button" id="tempPos" class="unit-btn active">+</button>
+              </span>
             </div>
             <div class="input-wrap pad-sm">
-              <button type="button" id="tempSign" class="sign-btn" aria-label="Toggle sign">±</button>
-              <input type="text" inputmode="numeric" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15" style="padding-left:38px;padding-right:30px">
+              <input type="text" inputmode="numeric" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15" style="padding-right:30px">
               <span class="input-unit" style="right:8px">°C</span>
             </div>
             <div class="input-desc dash-hide dash-hide-land">−40°C ~ 50°C</div>
@@ -1805,20 +1808,19 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     });
   })();
 
-  // 温度正负号：iOS 数字键盘没有负号。负数靠按钮表示，数字本身不带负号。
+  // 温度正负号：iOS 数字键盘没有负号。标签右边 −/+ 切换，数字本身不带负号。
   (function () {
-    var btn = document.getElementById("tempSign");
+    var negBtn = document.getElementById("tempNeg");
+    var posBtn = document.getElementById("tempPos");
     var inp = document.getElementById("tempC");
     window.__tempNeg = false;
     function sync() {
-      btn.textContent = window.__tempNeg ? "−" : "±";
-      btn.classList.toggle("neg", !!window.__tempNeg);
+      negBtn.classList.toggle("active", !!window.__tempNeg);
+      posBtn.classList.toggle("active", !window.__tempNeg);
+      moveThumbs();
     }
-    btn.addEventListener("click", function () {
-      window.__tempNeg = !window.__tempNeg;
-      inp.value = inp.value.replace(/-/g, "");
-      sync(); render();
-    });
+    negBtn.addEventListener("click", function () { window.__tempNeg = true; inp.value = inp.value.replace(/-/g, ""); sync(); render(); });
+    posBtn.addEventListener("click", function () { window.__tempNeg = false; inp.value = inp.value.replace(/-/g, ""); sync(); render(); });
     inp.addEventListener("input", function () {
       if (inp.value.includes("-")) { window.__tempNeg = true; inp.value = inp.value.replace(/-/g, ""); }
       sync();
