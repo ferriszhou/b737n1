@@ -695,10 +695,14 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
             <div class="input-label-row">
               <span class="input-label" data-i18n="lblModel">机型</span>
             </div>
-            <span class="unit-toggle wide">
-              <button type="button" id="modelNG" class="unit-btn active">NG</button>
-              <button type="button" id="modelSFP" class="unit-btn">SFP</button>
-              <button type="button" id="modelMAX" class="unit-btn">MAX</button>
+            <span style="display:flex;gap:8px">
+              <span class="unit-toggle wide" style="flex:2.2">
+                <button type="button" id="modelNG" class="unit-btn active">800W</button>
+                <button type="button" id="modelSFP" class="unit-btn">800W.1</button>
+              </span>
+              <span class="unit-toggle wide" style="flex:1">
+                <button type="button" id="modelMAX" class="unit-btn">MAX</button>
+              </span>
             </span>
           </div>
           <div class="input-half flap-half">
