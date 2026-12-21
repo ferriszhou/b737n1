@@ -265,7 +265,7 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
 .sign-btn {
   position: absolute; left: 5px; top: 50%; transform: translateY(-50%); z-index: 2;
   border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2);
-  color: var(--acid); font-size: 14px; font-weight: 700; padding: 3px 9px; cursor: pointer; line-height: 1.2;
+  color: var(--acid); font-size: 13px; font-weight: 700; padding: 2px 6px; cursor: pointer; line-height: 1.2;
 }
 .sign-btn.neg { background: var(--acid); color: #06111a; border-color: var(--acid); }
 .input-wrap {
@@ -765,8 +765,8 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
             </div>
             <div class="input-wrap pad-sm">
               <button type="button" id="tempSign" class="sign-btn" aria-label="Toggle sign">±</button>
-              <input type="text" inputmode="decimal" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15" style="padding-left:48px">
-              <span class="input-unit">°C</span>
+              <input type="text" inputmode="decimal" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15" style="padding-left:38px;padding-right:30px">
+              <span class="input-unit" style="right:4px">°C</span>
             </div>
             <div class="input-desc dash-hide dash-hide-land">−40–50</div>
           </div>
