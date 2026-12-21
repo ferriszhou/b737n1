@@ -1476,7 +1476,8 @@ const blurDefaults = {
 for (const id in blurDefaults) {
   const el = document.getElementById(id);
   el.addEventListener("blur", () => {
-    if (el.value.trim() === "") { el.value = blurDefaults[id](); render(); }
+    const raw = el.value.trim();
+    if (raw === "" || isNaN(parseFloat(raw))) { el.value = blurDefaults[id](); render(); }
   });
 }
 
