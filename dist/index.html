@@ -1309,7 +1309,10 @@ window.addEventListener("resize", moveThumbs);
 
 function setModel(m) {
   if (m === modelSel) return;
+  const prevModel = modelSel;
   modelSel = m;
+  // 800W↔800W.1 之间滑动；涉及 MAX 直接出现。
+  document.getElementById("modelNG").closest(".unit-toggle").classList.toggle("no-slide", prevModel === "MAX" || m === "MAX");
   document.getElementById("modelNG").classList.toggle("active", m === "NG");
   document.getElementById("modelSFP").classList.toggle("active", m === "SFP");
   document.getElementById("modelMAX").classList.toggle("active", m === "MAX");
