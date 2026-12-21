@@ -377,7 +377,7 @@ html.light select.input-field {
 }
 .result-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 .result-sub-card {
@@ -390,6 +390,7 @@ html.light select.input-field {
 .result-sub-label {
   font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
 }
 .result-sub-value {
   font-size: 15px;
@@ -402,6 +403,7 @@ html.light select.input-field {
   font-size: 10px;
   color: var(--muted);
   margin-top: 2px;
+  white-space: nowrap;
 }
 .empty-state {
   text-align: center;
