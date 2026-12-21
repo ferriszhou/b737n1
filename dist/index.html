@@ -848,7 +848,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <input type="text" inputmode="numeric" autocomplete="off" id="windSpd1500" class="input-field" placeholder="—" value="">
               <span class="input-unit">kt</span>
             </div>
-            <div class="input-desc">0–100 kt</div>
+            <div class="input-desc">0–80 kt</div>
           </div>
         </div>
       </div>
@@ -1374,7 +1374,7 @@ function render() {
     elevFt: [0, 10000], tempC: [-40, 50],
     qnh: qnhUnit === "hPa" ? [950, 1050] : [28.05, 31.01],
     windAngle: [0, 180], windSpd: [0, 50], windGust: [0, 50],
-    windAngle1500: [0, 180], windSpd1500: [0, 100], glide: [2.5, 4.0]
+    windAngle1500: [0, 180], windSpd1500: [0, 80], glide: [2.5, 4.0]
   };
   const fieldNames = {
     zh: { weightLb: "落地重量", elevFt: "标高", tempC: "温度", qnh: "修压", windAngle: "地面风夹角", windSpd: "风速", windGust: "阵风", windAngle1500: "1500 ft 风夹角", windSpd1500: "1500 ft 风速", glide: "下滑角" },
