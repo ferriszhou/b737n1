@@ -330,7 +330,7 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
 .preset-chip.active { background: var(--acid); color: #06111a; border-color: var(--acid); }
 .preset-fade { position: absolute; right: 0; top: 0; bottom: 0; width: 34px; pointer-events: none; background: linear-gradient(to right, transparent, var(--navy)); display: flex; align-items: center; justify-content: flex-end; color: var(--muted); font-size: 15px; }
 .preset-fade.left { right: auto; left: 0; background: linear-gradient(to left, transparent, var(--navy)); justify-content: flex-start; }
-.glide-stepper { display: flex; align-items: stretch; gap: 6px; }
+.glide-stepper { display: flex; align-items: stretch; gap: 6px; height: 38px; }
 .glide-stepper button {
   width: 44px; border-radius: 10px; border: 1px solid var(--line);
   background: var(--panel-2); color: var(--paper); font-size: 18px; line-height: 1; cursor: pointer;
@@ -550,6 +550,7 @@ html.light select.input-field {
   .input-field, select.input-field { padding: 5px 10px; font-size: 16px; }
   .input-label-row { min-height: 24px; }
   .unit-toggle.wide { height: 30px; }
+  .glide-stepper { height: 30px; }
   html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: flex-start; }
   .input-desc { font-size: 10px; }
   /* 横屏机场：标高独占一行，温度和修压并排一行 */
@@ -618,6 +619,7 @@ html.light select.input-field {
   .input-field, select.input-field { padding: 5px 10px; font-size: 16px; }
   .input-label-row { min-height: 24px; }
   .unit-toggle.wide { height: 30px; }
+  .glide-stepper { height: 30px; }
   html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: flex-start; }
   .input-desc { font-size: 10px; }
   .section.cond > .global-tip { display: none; }
