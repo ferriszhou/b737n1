@@ -122,6 +122,19 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
   .header-actions { gap: 6px; }
   .header-btn { padding: 4px 8px; }
 }
+
+.install-banner {
+  display: none; align-items: center; gap: 10px;
+  border: 1px solid var(--acid); border-radius: 12px;
+  background: color-mix(in srgb, var(--acid) 12%, var(--panel));
+  color: var(--paper); font-size: 13px; padding: 9px 12px; margin: 0 0 12px;
+}
+.install-banner.show { display: flex; }
+.install-banner .txt { flex: 1; }
+.install-banner button {
+  border: none; background: transparent; color: var(--muted);
+  font-size: 16px; cursor: pointer; padding: 2px 4px; line-height: 1;
+}
 .hero {
   background: var(--panel);
   border-radius: 22px;
@@ -661,6 +674,10 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </header>
 
+  <div class="install-banner" id="installBanner">
+    <span class="txt" data-i18n="installTip">添加到主屏幕：全屏打开，离线也能用。</span>
+    <button type="button" id="installClose" aria-label="Close">×</button>
+  </div>
   <section class="hero">
     <h1 data-i18n="heroTitle">最终进近基准 N1</h1>
     <p data-i18n="heroDesc">输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。</p>
@@ -1134,6 +1151,7 @@ const I18N = {
     pageTitle: "B737 基准 N1 计算器",
     brandTitle: "△ B737 基准 N1 计算器",
     eyebrow: "QRH 海平面基准 · 线性插值",
+    installTip: "添加到主屏幕：全屏打开，离线也能用。",
     heroTitle: "最终进近基准 N1",
     heroDesc: "输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。",
     secCond: "条件", blkAircraft: "飞机", blkAtmo: "机场与大气", blkWind: "风", blkApproach: "进近",
@@ -1187,6 +1205,7 @@ const I18N = {
     pageTitle: "B737 Baseline N1 Calculator",
     brandTitle: "△ B737 Baseline N1",
     eyebrow: "QRH sea-level baseline · Linear interpolation",
+    installTip: "Add to Home Screen: full screen, works offline.",
     heroTitle: "Final approach baseline N1",
     heroDesc: "Enter the landing conditions. The QRH sea-level final-approach baseline N1 table is interpolated by weight, then each correction is applied to give a usable baseline N1.",
     secCond: "Conditions", blkAircraft: "Aircraft", blkAtmo: "Airport & atmosphere", blkWind: "Wind", blkApproach: "Approach",
@@ -1710,6 +1729,18 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     }).catch(function () {});
   });
 }
+
+  // 主屏幕提示条：非 standalone 且未关闭过才显示。
+  (function () {
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    var dismissed = false;
+    try { dismissed = localStorage.getItem("b737-n1-install-dismissed") === "1"; } catch (e) {}
+    if (!standalone && !dismissed) document.getElementById("installBanner").classList.add("show");
+    document.getElementById("installClose").addEventListener("click", function () {
+      document.getElementById("installBanner").classList.remove("show");
+      try { localStorage.setItem("b737-n1-install-dismissed", "1"); } catch (e) {}
+    });
+  })();
 </script>
 </body>
 </html>
