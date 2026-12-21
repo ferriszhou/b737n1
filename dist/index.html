@@ -1809,7 +1809,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     var inp = document.getElementById("tempC");
     function sync() {
       var neg = inp.value.trim().startsWith("-");
-      btn.textContent = "±";
+      btn.textContent = neg ? "−" : "±";
       btn.classList.toggle("neg", neg);
     }
     btn.addEventListener("click", function () {
