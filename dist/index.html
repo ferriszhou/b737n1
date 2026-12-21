@@ -1839,6 +1839,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       var body = intOnly ? v.replace(/[^0-9]/g, "") : v.replace(/[^0-9.]/g, "");
       var parts = body.split(".");
       if (parts.length > 2) body = parts[0] + "." + parts.slice(1).join("");
+      if (el.id === "weightLb" && body.includes(".")) { var wp = body.split("."); body = wp[0] + "." + wp[1].slice(0, 1); }
       var cleaned = (neg ? "-" : "") + body;
       if (cleaned !== v) el.value = cleaned;
     });
