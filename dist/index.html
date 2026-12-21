@@ -1352,7 +1352,8 @@ function render() {
   const weightLb = weightRaw === null ? null : (weightUnit === "lb" ? weightRaw * 1000 : weightRaw * 2204.62262185);
 
   const elevFt = numVal("elevFt");
-  const tempC = numVal("tempC");
+  const tempRaw = numVal("tempC");
+  const tempC = tempRaw === null ? null : (window.__tempNeg ? -Math.abs(tempRaw) : Math.abs(tempRaw));
   // 修正海压单位：hPa 直接用框里数；inHg 换算成 hPa 再算（1 inHg = 33.8639 hPa）。
   const qnhRaw = numVal("qnh");
   const qnh = qnhRaw === null ? null : (qnhUnit === "hPa" ? qnhRaw : qnhRaw * 33.8639);
@@ -1379,7 +1380,8 @@ function render() {
   for (const id in ranges) {
     const el = document.getElementById(id);
     const raw = el.value.trim();
-    const v = numVal(id);
+    let v = numVal(id);
+    if (id === "tempC" && v !== null) v = window.__tempNeg ? -Math.abs(v) : Math.abs(v);
     const bad = (raw !== "" && raw !== "-" && raw !== "." && raw !== "-." && v === null) ||
       (v !== null && (v < ranges[id][0] || v > ranges[id][1]));
     el.classList.toggle("invalid", bad);
@@ -1534,7 +1536,7 @@ function resetAll() {
   setWeightUnit(prefs.weightUnit || "lb");
   document.getElementById("weightLb").value = weightUnit === "lb" ? "130" : "59.0";
   document.getElementById("elevFt").value = "100";
-  document.getElementById("tempC").value = "15";
+  document.getElementById("tempC").value = "15"; window.__tempNeg = false;
   setQnhUnit(prefs.qnhUnit || "hPa");
   document.getElementById("qnh").value = qnhUnit === "hPa" ? "1013" : "29.91";
   document.getElementById("windAngle").value = "0";
@@ -1803,25 +1805,22 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     });
   })();
 
-  // 温度正负号：iOS 数字键盘没有负号，点 ± 切换。
+  // 温度正负号：iOS 数字键盘没有负号。负数靠按钮表示，数字本身不带负号。
   (function () {
     var btn = document.getElementById("tempSign");
     var inp = document.getElementById("tempC");
+    window.__tempNeg = false;
     function sync() {
-      var neg = inp.value.trim().startsWith("-");
-      btn.textContent = neg ? "−" : "±";
-      btn.classList.toggle("neg", neg);
+      btn.textContent = window.__tempNeg ? "−" : "±";
+      btn.classList.toggle("neg", !!window.__tempNeg);
     }
     btn.addEventListener("click", function () {
-      var v = inp.value.trim();
-      inp.value = v.startsWith("-") ? v.slice(1) : "-" + (v === "" ? "0" : v);
+      window.__tempNeg = !window.__tempNeg;
+      inp.value = inp.value.replace(/-/g, "");
       sync(); render();
     });
     inp.addEventListener("input", function () {
-      var v = inp.value;
-      var neg = v.trim().startsWith("-");
-      var cleaned = (neg ? "-" : "") + v.replace(/-/g, "");
-      if (cleaned !== v) inp.value = cleaned;
+      if (inp.value.includes("-")) { window.__tempNeg = true; inp.value = inp.value.replace(/-/g, ""); }
       sync();
     });
     window.__syncTempSign = sync;
