@@ -322,11 +322,12 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
 .input-field.invalid { border-color: var(--danger) !important; }
 .preset-wrap { position: relative; min-width: 0; max-width: 100%; }
 .cond-block { min-width: 0; }
-.preset-row { display: flex; gap: 6px; overflow-x: auto; padding: 2px 18px 2px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.preset-row { display: flex; gap: 6px; overflow-x: auto; padding: 2px 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .preset-row::-webkit-scrollbar { display: none; }
 .preset-chip { flex: 0 0 auto; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--paper); font-size: 13px; font-weight: 600; cursor: pointer; }
 .preset-chip.active { background: var(--acid); color: #06111a; border-color: var(--acid); }
 .preset-fade { position: absolute; right: 0; top: 0; bottom: 0; width: 34px; pointer-events: none; background: linear-gradient(to right, transparent, var(--navy)); display: flex; align-items: center; justify-content: flex-end; color: var(--muted); font-size: 15px; }
+.preset-fade.left { right: auto; left: 0; background: linear-gradient(to left, transparent, var(--navy)); justify-content: flex-start; }
 .stepper { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
 .stepper button {
   width: 34px; height: 28px; border-radius: 8px; border: 1px solid var(--line);
@@ -703,7 +704,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
 
     <div class="cond-block" id="blkAtmo">
     <div class="subsection" data-i18n="blkAtmo">机场与大气</div>
-    <div class="preset-wrap"><div class="preset-row" id="presetRow"><button type="button" class="preset-chip" data-elev="1365" title="重庆">CKG</button><button type="button" class="preset-chip" data-elev="1572" title="西安">XIY</button><button type="button" class="preset-chip" data-elev="2585" title="太原">TYN</button><button type="button" class="preset-chip" data-elev="2126" title="乌鲁木齐">URC</button><button type="button" class="preset-chip" data-elev="3736" title="贵阳">KWE</button><button type="button" class="preset-chip" data-elev="6388" title="兰州">LHW</button><button type="button" class="preset-chip" data-elev="6903" title="昆明">KMG</button><button type="button" class="preset-chip" data-elev="3566" title="银川">INC</button><button type="button" class="preset-chip" data-elev="3556" title="呼和浩特">HET</button><button type="button" class="preset-chip" data-elev="3321" title="包头">BAV</button><button type="button" class="preset-chip" data-elev="7119" title="西宁">XNN</button></div><div class="preset-fade" id="presetFade">›</div></div>
+    <div class="preset-wrap"><div class="preset-row" id="presetRow"><button type="button" class="preset-chip" data-elev="1365" title="重庆">CKG</button><button type="button" class="preset-chip" data-elev="1572" title="西安">XIY</button><button type="button" class="preset-chip" data-elev="2585" title="太原">TYN</button><button type="button" class="preset-chip" data-elev="2126" title="乌鲁木齐">URC</button><button type="button" class="preset-chip" data-elev="3736" title="贵阳">KWE</button><button type="button" class="preset-chip" data-elev="6388" title="兰州">LHW</button><button type="button" class="preset-chip" data-elev="6903" title="昆明">KMG</button><button type="button" class="preset-chip" data-elev="3566" title="银川">INC</button><button type="button" class="preset-chip" data-elev="3556" title="呼和浩特">HET</button><button type="button" class="preset-chip" data-elev="3321" title="包头">BAV</button><button type="button" class="preset-chip" data-elev="7119" title="西宁">XNN</button></div><div class="preset-fade left" id="presetFadeL" style="display:none">‹</div><div class="preset-fade" id="presetFade">›</div></div>
     <div class="input-grid">
       <div class="input-group">
         <div class="input-row">
@@ -1535,6 +1536,7 @@ function syncPresetChips() {
   presetRow.querySelectorAll(".preset-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.elev === v));
   document.getElementById("presetFade").style.display =
     (presetRow.scrollLeft + presetRow.clientWidth >= presetRow.scrollWidth - 4) ? "none" : "flex";
+  document.getElementById("presetFadeL").style.display = presetRow.scrollLeft > 4 ? "flex" : "none";
 }
 presetRow.addEventListener("scroll", syncPresetChips);
 window.__presetReady = true; syncPresetChips();
