@@ -678,6 +678,9 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     <span class="txt" data-i18n="installTip">添加到主屏幕：全屏打开，离线也能用。</span>
     <button type="button" id="installClose" aria-label="Close">×</button>
   </div>
+  <div class="install-banner" id="installSteps" style="margin-top:-6px">
+    <span class="txt" data-i18n="installSteps">iPhone/iPad：点 Safari 分享按钮 → 添加到主屏幕。安卓：点浏览器菜单 → 安装应用 / 添加到主屏幕。</span>
+  </div>
   <section class="hero">
     <h1 data-i18n="heroTitle">最终进近基准 N1</h1>
     <p data-i18n="heroDesc">输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。</p>
@@ -1151,7 +1154,8 @@ const I18N = {
     pageTitle: "B737 基准 N1 计算器",
     brandTitle: "△ B737 基准 N1 计算器",
     eyebrow: "QRH 海平面基准 · 线性插值",
-    installTip: "添加到主屏幕：全屏打开，离线也能用。",
+    installTip: "添加到主屏幕：全屏打开，离线也能用。点这里看步骤",
+    installSteps: "iPhone/iPad：点 Safari 分享按钮 → 添加到主屏幕。安卓：点浏览器菜单 → 安装应用 / 添加到主屏幕。",
     heroTitle: "最终进近基准 N1",
     heroDesc: "输入着陆条件，查 QRH 海平面最终进近基准 N1 表并线性插值，再逐项修正，得到可用的基准 N1。",
     secCond: "条件", blkAircraft: "飞机", blkAtmo: "机场与大气", blkWind: "风", blkApproach: "进近",
@@ -1205,7 +1209,8 @@ const I18N = {
     pageTitle: "B737 Baseline N1 Calculator",
     brandTitle: "△ B737 Baseline N1",
     eyebrow: "QRH sea-level baseline · Linear interpolation",
-    installTip: "Add to Home Screen: full screen, works offline.",
+    installTip: "Add to Home Screen: full screen, works offline. Tap for steps",
+    installSteps: "iPhone/iPad: Safari Share button → Add to Home Screen. Android: browser menu → Install app / Add to Home Screen.",
     heroTitle: "Final approach baseline N1",
     heroDesc: "Enter the landing conditions. The QRH sea-level final-approach baseline N1 table is interpolated by weight, then each correction is applied to give a usable baseline N1.",
     secCond: "Conditions", blkAircraft: "Aircraft", blkAtmo: "Airport & atmosphere", blkWind: "Wind", blkApproach: "Approach",
@@ -1736,7 +1741,15 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     var dismissed = false;
     try { dismissed = localStorage.getItem("b737-n1-install-dismissed") === "1"; } catch (e) {}
     if (!standalone && !dismissed) document.getElementById("installBanner").classList.add("show");
+    var deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; });
+    document.getElementById("installBanner").addEventListener("click", function (e) {
+      if (e.target.id === "installClose") return;
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; return; }
+      document.getElementById("installSteps").classList.toggle("show");
+    });
     document.getElementById("installClose").addEventListener("click", function () {
+      document.getElementById("installSteps").classList.remove("show");
       document.getElementById("installBanner").classList.remove("show");
       try { localStorage.setItem("b737-n1-install-dismissed", "1"); } catch (e) {}
     });
