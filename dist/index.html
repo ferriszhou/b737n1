@@ -603,7 +603,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
   <header>
     <div class="brand-group">
       <div class="brand-title" data-i18n="brandTitle">△ B737 基准 N1 计算器</div>
-      <div class="brand-sub">Baseline N1 · Final approach · v1.10</div>
+      <div class="brand-sub">Baseline N1 · Final approach · v1.11</div>
     </div>
     <div class="header-side">
       <div class="eyebrow" data-i18n="eyebrow">QRH 海平面基准 · 线性插值</div>
@@ -872,7 +872,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
     </div>
   </section>
   </div>
-  <footer class="page-footer">Made by ferriszhou · v1.10</footer>
+  <footer class="page-footer">Made by ferriszhou · v1.11</footer>
 </div>
 
 <script>
@@ -1454,6 +1454,18 @@ if (window.visualViewport) {
 render();
 </script>
 <script>
+// Anonymous device-class ping for visit statistics (device type only, no inputs).
+// iPad Safari reports as Macintosh; multi-touch tells it apart from a real Mac.
+if (location.protocol === "https:") {
+  var ua = navigator.userAgent, d = "other";
+  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints > 1 || "ontouchend" in document))) d = "ipad";
+  else if (/iPhone|iPod/.test(ua)) d = "iphone";
+  else if (/Android/.test(ua)) d = "android";
+  else if (/Macintosh/.test(ua)) d = "mac";
+  else if (/Windows/.test(ua)) d = "windows";
+  else if (/Linux/.test(ua)) d = "linux";
+  try { fetch("ping?d=" + d, { keepalive: true }).catch(function () {}); } catch (e) {}
+}
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js").catch(function () {});
