@@ -1466,12 +1466,19 @@ document.querySelectorAll("input, select").forEach(el => {
 // 点数字框时默认全选框内数字，直接输新数字即可，不用先删旧的。
 // 用 setTimeout 稍等一下再全选，避开 iOS 键盘弹出的那一帧；已失焦就不选，免得把焦点抢回来。
 // 默认 0 的框删空后，失焦（点别处/收键盘）自动变回 0；还在框内编辑时保持空着。
-["elevFt", "windAngle", "windSpd", "windGust", "windAngle1500", "windSpd1500"].forEach(id => {
+const blurDefaults = {
+  elevFt: () => "0", windAngle: () => "0", windSpd: () => "0", windGust: () => "0",
+  windAngle1500: () => "0", windSpd1500: () => "0",
+  tempC: () => "15", glide: () => "3",
+  qnh: () => qnhUnit === "hPa" ? "1013" : "29.91",
+  weightLb: () => weightUnit === "lb" ? "130" : "59.0"
+};
+for (const id in blurDefaults) {
   const el = document.getElementById(id);
   el.addEventListener("blur", () => {
-    if (el.value.trim() === "") { el.value = "0"; render(); }
+    if (el.value.trim() === "") { el.value = blurDefaults[id](); render(); }
   });
-});
+}
 
 document.querySelectorAll("input.input-field").forEach(el => {
   el.addEventListener("focus", () => {
