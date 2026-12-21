@@ -1298,7 +1298,8 @@ function moveThumbs() {
       tg.insertBefore(thumb, tg.firstChild);
     }
     const active = tg.querySelector(".unit-btn.active");
-    if (!active) return;
+    if (!active) { thumb.style.width = "0px"; thumb.style.opacity = "0"; return; }
+    thumb.style.opacity = "1";
     thumb.style.width = active.offsetWidth + "px";
     thumb.style.transform = "translateX(" + active.offsetLeft + "px)";
   });
