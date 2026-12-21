@@ -393,9 +393,10 @@ html.light select.input-field {
 }
 .result-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+.result-sub-card:last-child { grid-column: span 2; }
 .result-sub-card {
   background: var(--panel);
   border-radius: 12px;
@@ -409,7 +410,7 @@ html.light select.input-field {
   overflow-wrap: break-word;
 }
 .result-sub-value {
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
   font-weight: 600;
   color: var(--paper);
