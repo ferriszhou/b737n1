@@ -242,6 +242,7 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
   transition: transform 0.25s ease, width 0.25s ease;
   pointer-events: none;
 }
+.unit-toggle.no-slide .toggle-thumb { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .toggle-thumb { transition: none; }
 }
@@ -696,11 +697,11 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-label" data-i18n="lblModel">机型</span>
             </div>
             <span style="display:flex;gap:8px">
-              <span class="unit-toggle wide" style="flex:2.2">
+              <span class="unit-toggle wide no-slide" style="flex:2.2">
                 <button type="button" id="modelNG" class="unit-btn active">800W</button>
                 <button type="button" id="modelSFP" class="unit-btn">800W.1</button>
               </span>
-              <span class="unit-toggle wide" style="flex:1">
+              <span class="unit-toggle wide no-slide" style="flex:1">
                 <button type="button" id="modelMAX" class="unit-btn">MAX</button>
               </span>
             </span>
