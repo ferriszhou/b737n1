@@ -1826,6 +1826,20 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     window.__syncTempSign = sync;
     sync();
   })();
+
+  // 所有输入框过滤非法字符：只留数字、一个小数点，温度/标高可带开头负号。
+  document.querySelectorAll(".input-field").forEach(function (el) {
+    el.addEventListener("input", function () {
+      var allowNeg = el.id === "tempC" || el.id === "elevFt";
+      var v = el.value;
+      var neg = allowNeg && v.trim().startsWith("-");
+      var body = v.replace(/[^0-9.]/g, "");
+      var parts = body.split(".");
+      if (parts.length > 2) body = parts[0] + "." + parts.slice(1).join("");
+      var cleaned = (neg ? "-" : "") + body;
+      if (cleaned !== v) el.value = cleaned;
+    });
+  });
 </script>
 </body>
 </html>
