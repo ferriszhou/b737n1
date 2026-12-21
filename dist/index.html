@@ -262,6 +262,12 @@ html[lang="en"] .bool-group .input-label-row { min-height: 34px; align-items: fl
 .unit-btn.active {
   color: #06111a;
 }
+.sign-btn {
+  position: absolute; left: 5px; top: 50%; transform: translateY(-50%); z-index: 2;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2);
+  color: var(--acid); font-size: 14px; font-weight: 700; padding: 3px 9px; cursor: pointer; line-height: 1.2;
+}
+.sign-btn.neg { background: var(--acid); color: #06111a; border-color: var(--acid); }
 .input-wrap {
   position: relative;
 }
@@ -758,7 +764,8 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-label" data-i18n="lblTemp">温度</span>
             </div>
             <div class="input-wrap pad-sm">
-              <input type="text" inputmode="decimal" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15">
+              <button type="button" id="tempSign" class="sign-btn" aria-label="Toggle sign">±</button>
+              <input type="text" inputmode="decimal" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15" style="padding-left:48px">
               <span class="input-unit">°C</span>
             </div>
             <div class="input-desc dash-hide dash-hide-land">−40–50</div>
@@ -1326,6 +1333,7 @@ document.getElementById("modelSFP").addEventListener("click", () => setModel("SF
 document.getElementById("modelMAX").addEventListener("click", () => setModel("MAX"));
 
 function render() {
+  if (window.__syncTempSign) window.__syncTempSign();
   if (window.__presetReady) syncPresetChips();
   const model = modelSel;
   // 方法里的标高说明跟着机型走：NG 显示 1000，MAX 显示 2000。
@@ -1792,6 +1800,25 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       document.getElementById("installBanner").classList.remove("show");
       try { localStorage.setItem("b737-n1-install-dismissed", "1"); } catch (e) {}
     });
+  })();
+
+  // 温度正负号：iOS 数字键盘没有负号，点 ± 切换。
+  (function () {
+    var btn = document.getElementById("tempSign");
+    var inp = document.getElementById("tempC");
+    function sync() {
+      var neg = inp.value.trim().startsWith("-");
+      btn.textContent = neg ? "−" : "±";
+      btn.classList.toggle("neg", neg);
+    }
+    btn.addEventListener("click", function () {
+      var v = inp.value.trim();
+      inp.value = v.startsWith("-") ? v.slice(1) : "-" + (v === "" ? "0" : v);
+      sync(); render();
+    });
+    inp.addEventListener("input", sync);
+    window.__syncTempSign = sync;
+    sync();
   })();
 </script>
 </body>
