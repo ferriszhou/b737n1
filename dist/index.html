@@ -765,7 +765,7 @@ try { if (localStorage.getItem("b737-n1-theme") === "light") document.documentEl
               <span class="input-label" data-i18n="lblTemp">温度</span>
             </div>
             <div class="input-wrap pad-sm">
-              <button type="button" id="tempSign" class="sign-btn" aria-label="Toggle sign">−</button>
+              <button type="button" id="tempSign" class="sign-btn" aria-label="Toggle sign">±</button>
               <input type="text" inputmode="decimal" autocomplete="off" id="tempC" class="input-field" placeholder="" value="15" style="padding-left:38px;padding-right:30px">
               <span class="input-unit" style="right:8px">°C</span>
             </div>
@@ -1809,7 +1809,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     var inp = document.getElementById("tempC");
     function sync() {
       var neg = inp.value.trim().startsWith("-");
-      btn.textContent = "−";
+      btn.textContent = "±";
       btn.classList.toggle("neg", neg);
     }
     btn.addEventListener("click", function () {
