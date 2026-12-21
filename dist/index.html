@@ -1580,6 +1580,9 @@ function stepGlide(delta) {
   render();
 }
 const presetRow = document.getElementById("presetRow");
+function centerChip(chip) {
+  presetRow.scrollTo({ left: chip.offsetLeft - (presetRow.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
+}
 presetRow.querySelectorAll(".preset-chip").forEach(chip => {
   // 横向滑动行里 iOS 容易把轻点判成滑动、吃掉 click，要点两次。用 pointerup 自己判：
   // 按下到抬起移动小于 12px 就算点选，紧跟的 click 忽略防重复。
@@ -1589,14 +1592,14 @@ presetRow.querySelectorAll(".preset-chip").forEach(chip => {
     if (downX !== null && Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
       handledAt = Date.now();
       document.getElementById("elevFt").value = chip.dataset.elev;
-      render();
+      render(); centerChip(chip);
     }
     downX = downY = null;
   });
   chip.addEventListener("click", () => {
     if (Date.now() - handledAt < 600) return;
     document.getElementById("elevFt").value = chip.dataset.elev;
-    render();
+    render(); centerChip(chip);
   });
 });
 function syncPresetChips() {
